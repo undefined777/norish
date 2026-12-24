@@ -18,7 +18,7 @@ async function visit(route) {
 
 async function switchLanguage(label, choice, code) {
   await page.getByRole("button", { name: label, exact: true }).click();
-  await page.getByText(choice, { exact: true }).filter({ visible: true }).first().click();
+  await page.getByRole("menuitem").filter({ hasText: choice }).click();
   await page.locator('html[lang="' + code + '"]').waitFor();
   await page.reload();
   assert.equal(await page.locator("html").getAttribute("lang"), code);

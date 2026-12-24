@@ -28,6 +28,7 @@ yarn-error.log*
 Thumbs.db
 README.md
 docker/docker-compose*.yml
+docker/zh-smoke.mjs
 docker/Dockerfile*
 .dockerignore
 .github
