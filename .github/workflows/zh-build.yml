@@ -78,8 +78,17 @@ jobs:
             org.opencontainers.image.created=${{ steps.meta.outputs.created }}
             org.opencontainers.image.licenses=AGPL-3.0
       - name: Test the image with disposable dependencies
+        env:
+          SCREENSHOTS: ${{ runner.temp }}/zh-screenshots
         run: |
           set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/zh-browser"
+          cp docker/zh-smoke.mjs "$RUNNER_TEMP/zh-browser/"
+          npm install --prefix "$RUNNER_TEMP/zh-browser" --ignore-scripts --no-audit --no-fund playwright-core@1.65.1
+          if ! fc-list :lang=zh | grep -q .; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends fonts-noto-cjk
+          fi
           cat > "$RUNNER_TEMP/zh.yaml" <<'YAML'
           services:
             norish:
@@ -102,6 +111,15 @@ jobs:
           curl -fsSL http://localhost:3000/login -o "$RUNNER_TEMP/login.html"
           grep -q 'lang="zh-CN"' "$RUNNER_TEMP/login.html"
           grep -q '登录' "$RUNNER_TEMP/login.html"
+          node "$RUNNER_TEMP/zh-browser/zh-smoke.mjs"
+      - name: Save screenshots from the disposable account
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: zh-screenshots
+          path: ${{ runner.temp }}/zh-screenshots/
+          retention-days: 7
+          if-no-files-found: ignore
       - if: failure()
         run: df -h / && free -h && docker system df
       - if: steps.meta.outputs.version != ''
