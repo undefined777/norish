@@ -1,0 +1,84 @@
+{
+  "page": {
+    "title": "日历"
+  },
+  "mobile": {
+    "today": "今天",
+    "scrollToToday": "回到今天",
+    "planRecipe": "安排菜谱"
+  },
+  "today": {
+    "openRecipe": "查看菜谱",
+    "move": "移至…",
+    "removeMessage": "将从{day}的{slot}中移除“{name}”。",
+    "moveTitle": "移动"
+  },
+  "editNote": {
+    "title": "编辑备注",
+    "noteLabel": "备注",
+    "notePlaceholder": "填写备注…"
+  },
+  "weekdays": {
+    "mon": "周一",
+    "tue": "周二",
+    "wed": "周三",
+    "thu": "周四",
+    "fri": "周五",
+    "sat": "周六",
+    "sun": "周日"
+  },
+  "timeline": {
+    "noItems": "暂无安排",
+    "goToRecipe": "查看菜谱",
+    "addItem": "添加项目",
+    "untitled": "未命名",
+    "serving": "份",
+    "servings": "份",
+    "noImage": "暂无图片",
+    "recipe": "菜谱",
+    "note": "备注"
+  },
+  "editPlannedRecipe": {
+    "title": "编辑菜谱安排",
+    "date": "日期",
+    "slot": "餐次"
+  },
+  "panel": {
+    "addToCalendar": "添加到日历",
+    "addRecipe": "添加菜谱",
+    "noDaysAvailable": "暂无可选日期。",
+    "searchPlaceholder": "搜索菜谱或添加备注…",
+    "addNote": "添加备注：{input}",
+    "randomRecipe": "随机选一道菜",
+    "noRecipesFound": "未找到菜谱。",
+    "failedToLoadRecipes": "无法加载菜谱。",
+    "searchOrAddNote": "搜索菜谱或添加备注",
+    "random": "随机选一道菜",
+    "planThisRecipe": "安排这道菜",
+    "planOnDay": "将“{name}”安排在{day}",
+    "addToDay": "添加到{day}"
+  },
+  "caldav": {
+    "syncStarted": "已开始同步 CalDAV",
+    "syncStartedDescription": "待同步 {queued} 项",
+    "syncStartedWithFailures": "待同步 {queued} 项，另有 {failed} 项未能加入队列",
+    "configSaved": "已保存配置",
+    "configSavedDescription": "已保存 CalDAV 设置。",
+    "configDeleted": "已删除配置",
+    "configDeletedDescription": "已移除 CalDAV 设置。",
+    "retryStarted": "已开始同步",
+    "retryStartedDescription": "正在重试待处理和同步失败的项目…"
+  },
+  "widgets": {
+    "nothingPlanned": "暂无安排",
+    "signIn": "打开 Norish 登录",
+    "open": "打开 Norish",
+    "more": "另有 {count} 项"
+  },
+  "plans": {
+    "label": "计划",
+    "both": "两份计划",
+    "all": "全部计划",
+    "withHousehold": "你和{name}"
+  }
+}

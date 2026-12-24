@@ -1,0 +1,65 @@
+{
+  "userMenu": {
+    "newRecipe": {
+      "title": "新建菜谱",
+      "description": "自己写菜谱"
+    },
+    "importUrl": {
+      "title": "从链接导入",
+      "description": "粘贴菜谱链接"
+    },
+    "settings": {
+      "title": "设置",
+      "description": "管理账号"
+    },
+    "logout": "退出登录",
+    "signOutOffline": "当前处于离线状态，请联网后再退出登录。",
+    "signOutConfirm": {
+      "title": "放弃未同步的更改？",
+      "description": "{count, plural, other {还有 # 项离线更改未同步到服务器。}}退出登录后，这些更改将永久丢失，当前设备上此账号的离线数据也会被清除。"
+    },
+    "version": {
+      "updateAvailable": "有新版本 v{version}"
+    }
+  },
+  "accountMenu": {
+    "allSettings": "全部设置",
+    "offlineLabel": "{name}，离线"
+  },
+  "theme": {
+    "title": "主题",
+    "loading": "正在加载…",
+    "light": "浅色模式",
+    "dark": "深色模式",
+    "system": "跟随系统"
+  },
+  "nav": {
+    "home": "菜谱",
+    "calendar": "日历",
+    "groceries": "购物清单"
+  },
+  "archiveImporter": {
+    "uploading": "正在上传…",
+    "uploadFile": "上传文件",
+    "dragDrop": "或将文件拖到这里",
+    "formats": ".norishrecipes（Norish）、.melarecipes（Mela）、.paprikarecipes（Paprika）、.zip（Mealie、Tandoor 或 Recipe Keeper）",
+    "dropzoneLabel": "上传菜谱压缩包",
+    "uploadingFile": "正在上传文件…",
+    "processing": "正在处理：{details}",
+    "complete": "已完成：{details}",
+    "imported": "已导入 {count} 道",
+    "errors": "{count, plural, other {# 个错误}}",
+    "ofTotal": "{current}/{total}",
+    "progressLabel": "导入进度",
+    "showNotes": "查看{count, plural, other { # 条导入提示}}",
+    "hideNotes": "收起{count, plural, other { # 条导入提示}}",
+    "toasts": {
+      "startTitle": "已开始导入菜谱",
+      "startDescription": "{count, plural, other {正在导入 # 道菜谱…}}",
+      "tooLargeTitle": "压缩包过大",
+      "tooLargeDescription": "压缩包体积过大或文件过多，无法导入。",
+      "completeTitle": "菜谱导入完成",
+      "completeDescription": "{imported, plural, other {已导入 # 道菜谱}}{notes, plural, =0 {} other {，其中 # 道有提示}}{errors, plural, =0 {} other {，出现 # 个错误}}"
+    }
+  }
+}

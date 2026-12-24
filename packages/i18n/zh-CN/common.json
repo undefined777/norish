@@ -1,0 +1,381 @@
+{
+  "actions": {
+    "save": "保存",
+    "cancel": "取消",
+    "delete": "删除",
+    "duplicate": "创建副本",
+    "edit": "编辑",
+    "create": "创建",
+    "add": "添加",
+    "remove": "移除",
+    "close": "关闭",
+    "apply": "应用",
+    "reset": "重置",
+    "clear": "清空",
+    "selectAll": "全选",
+    "deselectAll": "取消全选",
+    "confirm": "确认",
+    "back": "返回",
+    "next": "下一步",
+    "done": "完成",
+    "retry": "重试",
+    "submit": "提交",
+    "search": "搜索",
+    "filter": "筛选",
+    "sort": "排序",
+    "import": "导入",
+    "aiImport": "AI 导入",
+    "importWithAI": "使用 AI 导入",
+    "goHome": "返回首页",
+    "test": "测试",
+    "format": "格式化",
+    "saveChanges": "保存更改"
+  },
+  "secret": {
+    "reveal": "显示密钥",
+    "hide": "隐藏密钥",
+    "clear": "移除已保存的值",
+    "keepsCurrent": "留空可保留已保存的值。"
+  },
+  "status": {
+    "loading": "正在加载…",
+    "saving": "正在保存…",
+    "error": "错误",
+    "success": "成功",
+    "noResults": "未找到结果",
+    "changing": "正在更改…",
+    "copied": "已复制"
+  },
+  "filters": {
+    "title": "筛选条件",
+    "search": "搜索",
+    "searchIn": "搜索范围",
+    "sort": "排序",
+    "mode": "匹配方式",
+    "modeAll": "全部",
+    "modeAny": "任一",
+    "tags": "标签",
+    "searchTags": "搜索标签",
+    "favoritesAndRating": "收藏与评分",
+    "favorites": "收藏",
+    "pantry": "食材库存",
+    "pantryOnly": "家中现有食材",
+    "cookingTime": "烹饪时间",
+    "cookingTimeUnder15": "少于 15 分钟",
+    "cookingTimeUnder30": "少于 30 分钟",
+    "cookingTimeUnder60": "少于 60 分钟",
+    "cookingTimeUnder120": "少于 120 分钟",
+    "from": "来源",
+    "categories": "分类",
+    "sortByTitle": "标题",
+    "sortByDate": "日期",
+    "clearFilters": "清除筛选",
+    "minRating": "最低评分",
+    "minRatingStars": "至少 {count} 星（满分 5 星）"
+  },
+  "time": {
+    "minutes": "分钟",
+    "hours": "小时"
+  },
+  "validation": {
+    "required": "此项必填",
+    "invalidUrl": "请输入有效的网址",
+    "invalidEmail": "请输入有效的邮箱地址"
+  },
+  "errors": {
+    "operationFailed": "操作失败",
+    "nameCannotBeEmpty": "名称不能为空",
+    "technicalDetails": "出了点问题，可在浏览器控制台查看技术详情。",
+    "noAnswer": "服务器未响应，请重试。",
+    "notInDemo": "演示环境不支持此操作。",
+    "demoRateLimited": "操作过于频繁，请稍后重试。"
+  },
+  "slots": {
+    "breakfast": "早餐",
+    "lunch": "午餐",
+    "dinner": "晚餐",
+    "snack": "加餐",
+    "chooseSlot": "选择餐次"
+  },
+  "connection": {
+    "connecting": "正在连接 Norish…",
+    "live": "已连接",
+    "offline": "离线",
+    "openDetails": "连接详情"
+  },
+  "language": {
+    "title": "语言"
+  },
+  "notFound": {
+    "code": "404",
+    "title": "Nora 迷路了。",
+    "message": "她正四处嗅嗅，帮你找路。",
+    "imageAlt": "一脸困惑的 Nora",
+    "shareLink": "此链接已失效。"
+  },
+  "errorPage": {
+    "title": "出了点问题。",
+    "message": "Norish 在加载此页面时遇到错误。",
+    "retry": "重试"
+  },
+  "import": {
+    "url": {
+      "title": "导入菜谱",
+      "label": "菜谱链接",
+      "placeholder": "https://example.com/your-recipe",
+      "failed": "导入菜谱失败",
+      "failedWithAI": "AI 导入菜谱失败"
+    },
+    "clipboard": {
+      "title": "从刚复制的链接导入菜谱？"
+    },
+    "paste": {
+      "title": "粘贴导入",
+      "label": "菜谱文本或 JSON-LD",
+      "placeholder": "在此粘贴菜谱原文或 JSON-LD…",
+      "characters": "{count}/{max} 个字符",
+      "tooLarge": "粘贴的内容过长",
+      "maxCharacters": "每道菜谱最多 {max} 个字符",
+      "importing": "正在导入菜谱…",
+      "importingWithAI": "正在使用 AI 导入菜谱…",
+      "inProgress": "正在导入，请稍候…",
+      "failed": "导入失败"
+    },
+    "image": {
+      "title": "从图片导入",
+      "dropzone": "将图片拖到这里，或点击选择",
+      "paste": "粘贴",
+      "formats": "支持 JPG、PNG、WebP 和 PDF，每个文件最大 10 MB。",
+      "invalidType": "不支持此文件类型",
+      "notSupported": "不支持 {name} 的图片格式",
+      "tooLarge": "文件过大",
+      "exceeds": "{name} 超过了 10 MB 的限制",
+      "tooMany": "文件过多",
+      "maxFiles": "最多可选 {max} 个文件",
+      "importing": "正在从图片导入菜谱…",
+      "analyzing": "正在分析图片，请稍候…",
+      "failed": "导入失败",
+      "selectedCount": "已选 {count} 张图片，将合并为一道菜谱",
+      "library": "图库"
+    },
+    "menu": {
+      "description": "从链接导入、扫描照片，或自己写一道菜谱。"
+    }
+  },
+  "formatting": {
+    "title": "排版技巧",
+    "heading": "在行首输入 <strong>#</strong> 可设置标题",
+    "bold": "用<strong>**双星号**</strong>包裹文字可加粗",
+    "recipeLink": "输入 <strong>/菜谱名</strong> 可链接到其他菜谱",
+    "ingredientMention": "输入 <strong>@</strong> 可将食材关联到当前步骤。食材名称会插入句中，链接会显示在下方的标签里。",
+    "helpAriaLabel": "排版帮助"
+  },
+  "tagInput": {
+    "placeholder": "输入标签，用空格分隔…"
+  },
+  "recurrence": {
+    "title": "重复",
+    "frequency": "频率",
+    "interval": "间隔",
+    "onDay": "重复日期",
+    "daily": "每天",
+    "weekly": "每周",
+    "monthly": "每月",
+    "yearly": "每年",
+    "day": "天",
+    "days": "天",
+    "week": "周",
+    "weeks": "周",
+    "month": "个月",
+    "months": "个月",
+    "year": "年",
+    "years": "年",
+    "next": "下次：",
+    "everyDay": "{interval, plural, =1 {每天} =2 {每隔一天} other {每 # 天}}",
+    "everyWeek": "{interval, plural, =1 {每周} =2 {每隔一周} other {每 # 周}}",
+    "everyMonth": "{interval, plural, =1 {每月} =2 {每隔一个月} other {每 # 个月}}",
+    "everyYear": "{interval, plural, =1 {每年} =2 {每隔一年} other {每 # 年}}",
+    "onWeekday": "{repeat}的{weekday}",
+    "today": "今天",
+    "tomorrow": "明天",
+    "weekdays": {
+      "sun": "周日",
+      "mon": "周一",
+      "tue": "周二",
+      "wed": "周三",
+      "thu": "周四",
+      "fri": "周五",
+      "sat": "周六"
+    },
+    "weekdaysFull": {
+      "0": "星期日",
+      "1": "星期一",
+      "2": "星期二",
+      "3": "星期三",
+      "4": "星期四",
+      "5": "星期五",
+      "6": "星期六"
+    }
+  },
+  "badges": {
+    "new": "新建"
+  },
+  "timer": {
+    "done": "完成",
+    "paused": "已暂停",
+    "done_action": "已结束",
+    "one": "计时器",
+    "other": "计时器",
+    "label_one": "1 个计时器",
+    "label_other": "{count} 个计时器",
+    "notification_body": "时间到！",
+    "notifications_disabled": "通知已关闭",
+    "notifications_disabled_hint": "请在浏览器设置中开启通知，以便在后台计时结束时收到提醒。",
+    "more": "另有 {count} 个"
+  },
+  "offlineStatus": {
+    "title": "连接与离线",
+    "connection": {
+      "heading": "连接",
+      "live": "在线",
+      "offline": "离线",
+      "forced": "强制离线",
+      "liveDescription": "已连接到 Norish，更改会实时同步。",
+      "offlineDescription": "无法连接到 Norish，当前显示缓存数据。更改已加入队列，联网后将自动同步。",
+      "forcedDescription": "已开启开发用的强制离线模式。后端可连接，但所有请求都会被拦截。",
+      "devBadge": "开发"
+    },
+    "cache": {
+      "heading": "离线缓存",
+      "recipes": "菜谱",
+      "cookbooks": "菜谱集",
+      "groceries": "购物清单",
+      "stores": "商店",
+      "planned": "本周",
+      "dataAge": "数据更新于{when}",
+      "dataAgeUnknown": "尚未缓存",
+      "wipe": "清除缓存数据",
+      "wipeConfirmBody": "清除菜谱、购物清单、商店和饮食计划的离线副本？待同步的更改会保留。",
+      "wipeConfirmOfflineBody": "你正处于离线状态，清除后需重新联网才能查看数据。待同步的更改会保留。",
+      "wipeConfirm": "清除",
+      "wipeCancel": "保留"
+    },
+    "outbox": {
+      "heading": "待同步的更改",
+      "empty": "所有更改均已同步。",
+      "pending": "{count, plural, =0 {没有待同步的更改} other {# 项更改待同步}}",
+      "syncing": "{count, plural, =0 {正在同步} other {正在同步 # 项更改}}",
+      "syncNow": "立即同步",
+      "retryAll": "全部重试",
+      "otherHousehold": "部分更改来自其他家庭。选择“全部重试”会将这些更改同步到当前家庭。",
+      "discardAll": "全部放弃",
+      "discardConfirmBody": "{count, plural, other {永久放弃 # 项待同步的更改？这些更改将不会发送。}}",
+      "discardConfirm": "放弃",
+      "discardCancel": "保留",
+      "status": {
+        "pending": "正在同步",
+        "parked": "需要处理",
+        "conflicted": "冲突"
+      }
+    },
+    "devToggle": {
+      "heading": "开发者",
+      "force": "强制离线",
+      "description": "拦截后端请求以测试离线功能。仅限开发版本。",
+      "on": "开",
+      "off": "关"
+    }
+  },
+  "offlineFallback": {
+    "title": "Nora 也离线了。",
+    "body": "此页面未保存到本地，你仍可查看最近访问过的页面。",
+    "backOnlineTitle": "Nora 又连上了！",
+    "backOnlineBody": "已恢复与 Norish 的连接，可以重新加载此页面。",
+    "retry": "重试",
+    "home": "打开 Norish"
+  },
+  "queuedOffline": {
+    "title": "你已离线",
+    "description": "已加入队列，联网后 Norish 会自动完成。"
+  },
+  "changedElsewhere": {
+    "title": "未保存，其他设备已先修改此内容"
+  },
+  "lateAnswer": {
+    "title": "服务器响应较慢，操作已成功。"
+  },
+  "storageUnavailable": {
+    "title": "存储不可用",
+    "description": "Norish 无法读取这台 iPhone 的钥匙串。",
+    "badgeLabel": "存储不可用。点按可重播。"
+  },
+  "aiKeyRejected": {
+    "title": "AI 密钥已失效",
+    "description": "自{since}起，服务商拒绝了用于{blocks}的 API 密钥。请保存新密钥以恢复这些 AI 功能。",
+    "openSettings": "打开设置"
+  },
+  "household": {
+    "adminTransferred": "已将管理员权限转交给{name}",
+    "unknownMember": "未知",
+    "removedTitle": "已被移出家庭",
+    "removedDescription": "管理员已将你移出家庭。",
+    "renameRefused": "家庭名称更改失败。",
+    "joinRefused": {
+      "invalidCode": "加入码无效。",
+      "expired": "加入码已过期，请索取新码。",
+      "alreadyMember": "你已是此家庭的成员。",
+      "shared": "请先退出当前家庭，再加入其他家庭。",
+      "busy": "家庭信息刚刚发生变化，请重试。",
+      "tooManyTries": "尝试加入的次数过多，请稍后重试。"
+    },
+    "shares": {
+      "accepted": "已接受共享",
+      "refused": {
+        "gone": "此邀请已失效。",
+        "used": "此邀请已使用。",
+        "expired": "此邀请已过期。",
+        "own": "此邀请来自你所在的家庭。",
+        "already": "此家庭已与你共享。",
+        "notAdmin": "只有家庭管理员可以接受邀请。"
+      },
+      "failed": {
+        "create": "创建共享失败。",
+        "invite": "未能生成新的邀请链接。",
+        "change": "修改共享失败。",
+        "extend": "延长共享期限失败。",
+        "end": "结束共享失败。",
+        "accept": "接受共享失败。"
+      },
+      "what": {
+        "recipes": "菜谱",
+        "mealPlan": "饮食计划"
+      },
+      "durations": {
+        "1day": "1 天",
+        "1week": "1 周",
+        "1month": "1 个月",
+        "1year": "1 年",
+        "forever": "永久"
+      },
+      "until": "截至{date, date, medium}",
+      "hoursLeft": "还剩 {hours} 小时",
+      "expired": "已过期"
+    }
+  },
+  "photos": {
+    "pickFailedTitle": "无法选择照片",
+    "pickFailedMessage": "请重试或选择其他照片。",
+    "cameraDeniedTitle": "相机权限已关闭",
+    "cameraDeniedMessage": "请在设置中允许访问相机以便拍照。",
+    "openSettings": "打开设置"
+  },
+  "links": {
+    "openInApp": "在应用中打开",
+    "otherServer": "此链接指向另一台服务器。",
+    "offline": "需要联网才能打开此链接"
+  },
+  "completions": {
+    "label": "补全建议",
+    "fill": "填入“{text}”"
+  }
+}
