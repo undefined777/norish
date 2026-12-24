@@ -288,7 +288,7 @@
     "fewerNutrients": "收起营养成分",
     "starredMayBeHigher": "部分食材缺少相关数据，标星项的实际含量可能更高",
     "referenceIntake": "占成人每日参考摄入量（{calories} 千卡）的百分比",
-    "showingPortions": "当前显示{count, plural, other { # 份}}的营养成分",
+    "showingPortions": "当前显示 {count} {count, plural, other {份}}的营养成分",
     "estimated": "估算值",
     "leftOut": "{count, plural, other {有 # 行未计入}}",
     "leftOutStarred": "{count, plural, other {有 # 行未计入}}，标星项的实际含量可能更高",

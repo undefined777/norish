@@ -18,11 +18,13 @@
     "./messages/*": "./src/messages/*"
   },
   "devDependencies": {
+    "@formatjs/icu-messageformat-parser": "3.5.23",
     "@norish/eslint-config": "workspace:*",
     "@norish/prettier-config": "workspace:*",
     "@norish/tsconfig": "workspace:*",
     "@types/node": "catalog:",
     "eslint": "catalog:",
+    "intl-messageformat": "12.2.0",
     "prettier": "catalog:",
     "typescript": "catalog:",
     "vitest": "catalog:"

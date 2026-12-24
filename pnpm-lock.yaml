@@ -1207,6 +1207,9 @@ importers:
 
   packages/i18n:
     devDependencies:
+      '@formatjs/icu-messageformat-parser':
+        specifier: 3.5.23
+        version: 3.5.23
       '@norish/eslint-config':
         specifier: workspace:*
         version: link:../../tooling/eslint
@@ -1222,6 +1225,9 @@ importers:
       eslint:
         specifier: 'catalog:'
         version: 10.15.0(jiti@2.7.0)(supports-color@10.2.2)
+      intl-messageformat:
+        specifier: 12.2.0
+        version: 12.2.0
       prettier:
         specifier: 'catalog:'
         version: 3.10.1
