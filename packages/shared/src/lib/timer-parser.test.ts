@@ -7,6 +7,17 @@ import { markTimers, parseTimerDurations } from "./timer-parser";
 describe("parseTimerDurations", () => {
   describe("default keywords", () => {
     it.each([
+      ["烤箱预热至180度烤20分钟后取出", "20分钟", 1200],
+      ["慢炖1.5小时。", "1.5小时", 5400],
+      ["焯水10至15秒，捞出。", "10至15秒", 15],
+      ["翻炒30秒钟", "30秒钟", 30],
+    ])("detects Chinese timers in %s", (text, originalText, durationSeconds) => {
+      expect(parseTimerDurations(text, defaultTimerKeywords)).toMatchObject([
+        { originalText, durationSeconds },
+      ]);
+    });
+
+    it.each([
       ["Låt jäsa i 1 timme", "1 timme", 3600],
       ["Tillaga i 2 timmar", "2 timmar", 7200],
       ["Vila i 1 tim", "1 tim", 3600],

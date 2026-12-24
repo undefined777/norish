@@ -153,8 +153,9 @@ export function parseTimerDurations(text: string, keywords?: TimerKeywords): Tim
   // Pattern to match "number + unit" (e.g., "15 minuten", "20 minutes")
   // Keywords should include all forms (singular, plural, abbreviations) directly
   // The decimal separator may be "." or "," ("1,5 uur"); a comma followed by a space stays a list separator
+  // Chinese steps often continue directly after a duration, e.g. “蒸10分钟后关火”.
   const TIME_PATTERN = new RegExp(
-    `(${DECIMAL_NUMBER})\\s*(${timeUnits})(?=$|\\s|[.,!?;:()\\[\\]{}\"'${ARABIC_PUNCTUATION}])`,
+    `(${DECIMAL_NUMBER})\\s*(${timeUnits})(?=$|\\s|[.,!?;:()\\[\\]{}\"'${ARABIC_PUNCTUATION}，。！？；：、（）]|(?<=[\\u4e00-\\u9fff])(?=[\\u4e00-\\u9fff]))`,
     "gi"
   );
 
@@ -183,7 +184,10 @@ export function parseTimerDurations(text: string, keywords?: TimerKeywords): Tim
       // This handles: "12 tot 15", "12-15", "12 to 15", "12 or 15", etc.
       // Exclude commas (Latin and Arabic) from range detection to avoid treating "10 mins, 5 hrs" as a range
       const priorNumberPattern = new RegExp(`(${DECIMAL_NUMBER})\\s*[^\\s,،]*\\s*$`);
-      const priorMatch = beforeText.match(priorNumberPattern);
+      // A temperature or ingredient quantity in the same sentence is not a range.
+      const priorMatch = /[\u4e00-\u9fff]/.test(unit)
+        ? beforeText.match(new RegExp(`(${DECIMAL_NUMBER})\\s*(?:至|到|[-~～–—])\\s*$`))
+        : beforeText.match(priorNumberPattern);
 
       let rangeStart: number | null = null;
       let fullMatchStart = matchStart;

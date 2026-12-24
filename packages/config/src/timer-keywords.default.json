@@ -1,6 +1,8 @@
 {
   "enabled": true,
   "hours": [
+    "小时",
+    "钟头",
     "hour",
     "hours",
     "hr",
@@ -53,6 +55,7 @@
     "hod."
   ],
   "minutes": [
+    "分钟",
     "minute",
     "minutes",
     "min",
@@ -90,6 +93,8 @@
     "min."
   ],
   "seconds": [
+    "秒钟",
+    "秒",
     "second",
     "seconds",
     "sec",
