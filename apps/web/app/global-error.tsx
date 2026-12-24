@@ -20,6 +20,7 @@ const ALIASES: Record<string, LocaleCatalogCode> = {
   nb: "no",
   nn: "no",
   pt: "pt-BR",
+  zh: "zh-CN",
 };
 
 /** The catalogue locale closest to the browser's languages, else English. */

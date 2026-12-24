@@ -185,6 +185,15 @@ const MESSAGE_LOADERS: Record<LocaleCatalogCode, Partial<Record<MessageSection, 
     navbar: () => import("./messages/cs/navbar.json"),
     auth: () => import("./messages/cs/auth.json"),
   },
+  "zh-CN": {
+    common: () => import("./messages/zh-CN/common.json"),
+    recipes: () => import("./messages/zh-CN/recipes.json"),
+    groceries: () => import("./messages/zh-CN/groceries.json"),
+    calendar: () => import("./messages/zh-CN/calendar.json"),
+    settings: () => import("./messages/zh-CN/settings.json"),
+    navbar: () => import("./messages/zh-CN/navbar.json"),
+    auth: () => import("./messages/zh-CN/auth.json"),
+  },
 };
 
 /** One section of a locale's catalogue, or null where the catalogue has none. */

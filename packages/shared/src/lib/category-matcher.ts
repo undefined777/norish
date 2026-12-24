@@ -17,6 +17,7 @@ import ptBRRecipes from "@norish/i18n/messages/pt-BR/recipes.json" with { type: 
 import ruRecipes from "@norish/i18n/messages/ru/recipes.json" with { type: "json" };
 import svRecipes from "@norish/i18n/messages/sv/recipes.json" with { type: "json" };
 import ukRecipes from "@norish/i18n/messages/uk/recipes.json" with { type: "json" };
+import zhCNRecipes from "@norish/i18n/messages/zh-CN/recipes.json" with { type: "json" };
 
 import type { BuiltInCategory } from "./categories";
 import {
@@ -57,6 +58,7 @@ const ALL_LOCALE_BUNDLES: RecipesMessageSubset[] = [
   ruRecipes,
   svRecipes,
   ukRecipes,
+  zhCNRecipes,
 ];
 
 const CATEGORY_MESSAGE_KEYS: Record<BuiltInCategory, BuiltInCategoryKey> = {

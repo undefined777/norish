@@ -1,0 +1,1494 @@
+{
+  "page": {
+    "title": "设置",
+    "ariaLabel": "设置选项卡"
+  },
+  "tabs": {
+    "account": "账号",
+    "household": "家庭",
+    "caldav": "CalDAV",
+    "admin": "管理",
+    "content": "内容"
+  },
+  "user": {
+    "signInMethods": {
+      "title": "登录方式",
+      "description": "将账号关联到单点登录（SSO）。",
+      "password": "密码",
+      "addAnother": "添加其他登录方式",
+      "addProvider": "关联 {provider}",
+      "added": "添加于{date}",
+      "remove": "解除关联",
+      "unavailable": "暂不可用",
+      "changePassword": "修改密码",
+      "currentPassword": "当前密码",
+      "newPassword": "新密码",
+      "confirmPassword": "确认新密码",
+      "signOutOthers": "退出其他设备上的登录",
+      "passwordChanged": "密码已修改。",
+      "errors": {
+        "usedByAnotherAccount": "此登录方式已关联其他账号。",
+        "lastMethod": "至少需要保留一种登录方式。",
+        "signInAgain": "请重新登录后再解除关联。",
+        "addFailed": "无法添加此登录方式。",
+        "removeFailed": "无法解除此登录方式的关联。",
+        "wrongPassword": "当前密码不正确。",
+        "changeFailed": "无法修改密码，请重试。"
+      }
+    },
+    "profile": {
+      "title": "个人资料",
+      "nameLabel": "姓名",
+      "namePlaceholder": "你的姓名",
+      "emailLabel": "邮箱",
+      "avatarHint": "点击头像即可更换照片",
+      "deleteAvatar": "删除头像"
+    },
+    "allergies": {
+      "title": "食物过敏",
+      "description": "添加你的过敏原，安排含有这些食材的菜谱时，系统会提醒你。",
+      "placeholder": "输入过敏原，如麸质、坚果、乳制品…"
+    },
+    "apiKeys": {
+      "title": "API 密钥",
+      "description": "使用 API 密钥可创建自定义集成、快捷指令和自动化任务。",
+      "docsLink": "查看 API 文档",
+      "keyNameLabel": "密钥名称（选填）",
+      "keyNamePlaceholder": "例如：iOS 快捷指令",
+      "createKey": "创建密钥",
+      "yourKeys": "我的 API 密钥",
+      "noKeys": "还没有 API 密钥",
+      "tableHeaders": {
+        "name": "名称",
+        "keyPrefix": "密钥前缀",
+        "created": "创建时间",
+        "status": "状态",
+        "actions": "操作"
+      },
+      "unnamed": "未命名",
+      "active": "已启用",
+      "disabled": "已停用",
+      "disableKey": "停用密钥",
+      "enableKey": "启用密钥",
+      "deleteKey": "删除密钥",
+      "generatedModal": {
+        "title": "已生成 API 密钥",
+        "warning": "请立即保存密钥，此后将无法再次查看。我们只保存哈希值，无法找回密钥。",
+        "hint": "发送 API 请求时，请在 <code>x-api-key</code> 请求头中填入此密钥。",
+        "confirmButton": "我已保存",
+        "copyButton": "复制密钥",
+        "copied": "密钥已复制"
+      },
+      "deleteModal": {
+        "title": "删除 API 密钥",
+        "message": "确定要删除此 API 密钥吗？所有使用此密钥的应用将立即失去访问权限。此操作无法撤销。",
+        "confirmButton": "删除密钥"
+      },
+      "createNoAnswer": "服务器未响应。密钥可能已创建，请检查密钥列表。",
+      "shownOnce": "仅显示一次"
+    },
+    "archiveImport": {
+      "title": "导入菜谱压缩包",
+      "description": "导入从 Norish、Mela、Paprika、Mealie、Tandoor 或 Recipe Keeper 导出的菜谱。"
+    },
+    "archiveExport": {
+      "title": "导出菜谱压缩包",
+      "description": "下载你有权查看的全部菜谱。",
+      "button": "导出"
+    },
+    "siteAuthTokens": {
+      "title": "网站认证令牌",
+      "description": "从 Instagram、Facebook 等需要登录的网站导入时，随请求发送的请求头或 Cookie。",
+      "accountsDescription": "如果同一网站有多个登录账号，可以为各个账号命名。每次导入会随机选择其中一个账号，分摊导入请求。未指定账号的令牌会随该域名下的每次导入请求一起发送。",
+      "domain": "域名",
+      "domainPlaceholder": "例如：instagram.com",
+      "domainNotFull": "输入完整域名，例如 instagram.com。",
+      "account": "账号",
+      "accountPlaceholder": "例如：my_handle（选填）",
+      "accountShared": "所有账号",
+      "name": "名称",
+      "namePlaceholder": "例如：Cookie 或 Authorization",
+      "value": "值",
+      "valuePlaceholder": "令牌或 Cookie 的值",
+      "type": "类型",
+      "typeHeader": "请求头",
+      "typeCookie": "Cookie",
+      "addButton": "添加令牌",
+      "noTokens": "还没有网站令牌",
+      "tableHeaders": {
+        "domain": "域名",
+        "account": "账号",
+        "name": "名称",
+        "type": "类型",
+        "created": "创建时间",
+        "actions": "操作"
+      },
+      "deleteModal": {
+        "title": "删除令牌",
+        "message": "确定要删除此认证令牌吗？删除后可能无法再从该网站导入。",
+        "confirmButton": "删除令牌"
+      },
+      "accountsHelp": "关于账号"
+    },
+    "dangerZone": {
+      "title": "删除账号",
+      "description": "你的所有数据都将被删除，此操作无法撤销。",
+      "deleteButton": "删除我的账号",
+      "deleteModal": {
+        "confirmButton": "删除我的账号"
+      }
+    },
+    "preferences": {
+      "title": "偏好设置",
+      "description": "按你的习惯调整使用体验。",
+      "deviceKind": {
+        "help": "偏好设置如何保存",
+        "phone": "“{language}”“{afterPlanning}”和“{measurements}”保存在账号中，其余设置按设备类型分别保存。",
+        "desktop": "“{language}”“{afterPlanning}”和“{measurements}”保存在账号中，其余设置按设备类型分别保存。"
+      },
+      "language": {
+        "title": "语言",
+        "description": "选择你常用的语言"
+      },
+      "hidden": {
+        "title": "隐藏项目",
+        "description": "隐藏不需要的界面元素",
+        "placeholder": "未隐藏任何项目",
+        "options": {
+          "provenance": "菜品起源",
+          "nutrition": "营养成分",
+          "notes": "笔记",
+          "rating": "评分",
+          "favorites": "收藏",
+          "conversion": "食材换算",
+          "timers": "菜谱计时器",
+          "cookbooks": "菜谱集",
+          "ingredientIcons": "食材图标"
+        }
+      },
+      "todaySection": {
+        "title": "今日安排",
+        "description": "设置首页“今日安排”的显示方式",
+        "options": {
+          "always": "始终显示",
+          "planned": "仅显示已安排的餐次",
+          "hidden": "隐藏"
+        }
+      },
+      "recipePageColor": {
+        "title": "菜谱页面配色",
+        "description": "根据菜品照片自动取色，或使用主题配色",
+        "options": {
+          "dish": "从菜品照片取色",
+          "theme": "使用主题配色"
+        }
+      },
+      "unitStyle": {
+        "title": "单位",
+        "description": "选择显示单位全称或缩写，如 g、tbsp",
+        "options": {
+          "written": "全称",
+          "abbreviated": "缩写"
+        }
+      },
+      "afterPlanning": {
+        "title": "安排菜谱后",
+        "description": "选择安排菜谱后的操作",
+        "options": {
+          "nothing": "不执行操作",
+          "openGroceries": "打开购物清单面板",
+          "addGroceries": "将食材加入购物清单"
+        }
+      },
+      "measurements": {
+        "title": "计量制",
+        "description": "菜谱默认使用的计量制",
+        "options": {
+          "off": "不转换",
+          "metric": "公制",
+          "us": "美制",
+          "metricWithAI": "使用 AI 转为公制",
+          "usWithAI": "使用 AI 转为美制"
+        }
+      }
+    },
+    "shareLinks": {
+      "title": "分享链接",
+      "description": "查看和管理你创建的所有公开链接。",
+      "empty": "还没有分享链接",
+      "table": {
+        "name": "名称",
+        "kind": "类型",
+        "status": "状态",
+        "created": "创建时间",
+        "expires": "到期时间",
+        "actions": "操作"
+      },
+      "revokeModal": {
+        "title": "撤销链接",
+        "message": "撤销后，“{name}”的这条链接将失效，重新启用后即可恢复。",
+        "finalMessage": "撤销后，“{name}”的这条链接将永久失效，无法重新启用。",
+        "confirm": "撤销"
+      },
+      "reactivateModal": {
+        "title": "重新启用链接",
+        "message": "“{name}”的这条链接将恢复有效。",
+        "confirm": "重新启用"
+      },
+      "deleteModal": {
+        "title": "删除链接",
+        "message": "删除“{name}”的这条分享链接？此操作无法撤销。",
+        "confirm": "删除链接"
+      },
+      "endedGroup": "已过期或已撤销"
+    },
+    "details": {
+      "status": "状态",
+      "created": "创建时间",
+      "shared": "已分享",
+      "lastOpened": "上次打开"
+    }
+  },
+  "household": {
+    "info": {
+      "yourRole": "你的角色",
+      "admin": "管理员",
+      "member": "成员",
+      "justYou": "我的家庭（只有你）",
+      "members": "成员",
+      "leaveButton": "退出家庭",
+      "leaveModal": {
+        "title": "退出家庭",
+        "confirmMessage": "确定要退出“{name}”吗？",
+        "goesAndStays": "你的菜谱和菜谱集会随你迁出，包括相关标签和食材。购物清单、食材库存、饮食计划和商店会留在原家庭。",
+        "adminWarning": "你是家庭管理员，请先转交管理员权限再退出。",
+        "confirmButton": "退出家庭"
+      },
+      "nameLabel": "名称",
+      "renameTitle": "重命名家庭"
+    },
+    "members": {
+      "title": "成员",
+      "tableHeaders": {
+        "name": "姓名",
+        "role": "角色",
+        "actions": "操作"
+      },
+      "you": "你",
+      "kickButton": "移出",
+      "makeAdminButton": "设为管理员",
+      "kickModal": {
+        "title": "移出成员",
+        "confirmMessage": "确定要将{name}移出家庭吗？",
+        "warning": "该成员的菜谱和菜谱集会随其迁出，包括相关标签和食材。购物清单、食材库存、饮食计划和商店会留在本家庭。",
+        "confirmButton": "移出成员"
+      },
+      "transferModal": {
+        "title": "转交管理员权限",
+        "confirmMessage": "确定要将管理员权限转交给{name}吗？",
+        "warning": "你将成为普通成员，无法再移出成员或管理加入码。",
+        "confirmButton": "转交权限"
+      },
+      "unknown": "未知"
+    },
+    "joinCode": {
+      "title": "加入码",
+      "shareDescription": "将此码发给他人，邀请他们加入你的家庭。",
+      "expiresIn": "剩余有效时间：",
+      "regenerateButton": "重新生成",
+      "expired": "已过期",
+      "countdown": "{minutes} 分 {seconds} 秒",
+      "noCodeDescription": "暂无有效的加入码。生成加入码即可邀请新成员。",
+      "generateButton": "生成加入码",
+      "copySuccess": "加入码已复制",
+      "copyFailed": "复制加入码失败",
+      "copyButton": "复制加入码"
+    },
+    "join": {
+      "title": "加入家庭",
+      "description": "输入加入码即可加入已有家庭。你的家庭会并入对方家庭，菜谱、购物清单、食材库存、饮食计划和商店也会一同迁入。",
+      "codeLabel": "加入码",
+      "codePlaceholder": "6 位数字",
+      "submitButton": "加入家庭"
+    },
+    "shares": {
+      "given": {
+        "title": "共享给其他家庭",
+        "description": "以下家庭可以查看你家的菜谱或饮食计划。",
+        "empty": "尚未与其他家庭共享"
+      },
+      "received": {
+        "title": "其他家庭的共享",
+        "description": "你可以查看以下家庭的菜谱或饮食计划。"
+      },
+      "share": "共享",
+      "shareWithHousehold": "与其他家庭共享",
+      "inviteLink": "邀请链接",
+      "since": "自{date, date, medium}起",
+      "recipesAndCookbooks": "菜谱和菜谱集",
+      "everyoneSeesRecipes": "此服务器上的所有人都已可见",
+      "shareLabel": "共享",
+      "sharedLabel": "已共享",
+      "sharesLabel": "共享内容",
+      "theyShare": "对方共享的内容",
+      "for": "共享时长",
+      "ends": "结束时间",
+      "never": "永久",
+      "extendFor": "延长时长",
+      "linkWorks": "链接有效期",
+      "onceFor24Hours": "24 小时内有效，仅可使用一次",
+      "newShare": "新建共享",
+      "createInvite": "创建邀请",
+      "newInviteLink": "生成新邀请链接",
+      "save": "保存",
+      "extend": "延期",
+      "change": "更改",
+      "endShare": "结束共享",
+      "endModal": {
+        "givenTitle": "结束与“{name}”的共享？",
+        "givenMessage": "对方将立即失去访问权限，已保存的副本仍可保留。",
+        "receivedTitle": "结束来自“{name}”的共享？",
+        "receivedMessage": "你将立即失去访问权限，已保存的副本仍可保留。",
+        "inviteTitle": "结束此次邀请？",
+        "inviteMessage": "邀请链接将失效。",
+        "confirm": "结束共享"
+      },
+      "invite": {
+        "title": "家庭共享",
+        "wantsToShare": "想与“{name}”共享",
+        "forUntil": "{duration}，截至{date}",
+        "onlyAdmin": "只有家庭管理员{name}可以接受邀请。",
+        "onlyAdminUnnamed": "只有家庭管理员可以接受邀请。",
+        "accept": "接受",
+        "decline": "拒绝"
+      }
+    }
+  },
+  "caldav": {
+    "setup": {
+      "title": "设置 CalDAV 同步",
+      "description": "连接支持 CalDAV 的日历，自动同步饮食计划。",
+      "gettingStarted": "CalDAV 入门",
+      "providerDescription": "你需要支持 CalDAV 的日历服务。常见的服务商有：",
+      "serverUrlLabel": "服务器网址",
+      "serverUrlDescription": "CalDAV 服务器的基础网址，例如 https://dav.example.com",
+      "serverUrlPlaceholder": "https://dav.example.com",
+      "usernameLabel": "用户名",
+      "usernamePlaceholder": "输入用户名",
+      "passwordLabel": "密码",
+      "passwordPlaceholder": "输入密码",
+      "calendarLabel": "日历",
+      "calendarPlaceholder": "选择日历",
+      "calendarPlaceholderDisabled": "请先测试连接",
+      "calendarDescription": "选择用于同步饮食计划的日历",
+      "calendarDescriptionDisabled": "测试连接后即可加载可用日历",
+      "timeFormat": "格式：HH:MM-HH:MM",
+      "timeFormatError": "格式必须为 HH:MM-HH:MM",
+      "breakfastTime": "早餐时间",
+      "lunchTime": "午餐时间",
+      "dinnerTime": "晚餐时间",
+      "snackTime": "加餐时间",
+      "untrustedCertificate": {
+        "title": "证书不受信任",
+        "description": "没有公共证书颁发机构为 {name} 提供信任担保。仅当这是你自己的服务器时才选择信任。",
+        "fingerprint": "SHA-256 指纹",
+        "trust": "信任"
+      }
+    },
+    "config": {
+      "title": "CalDAV 配置",
+      "editTitle": "编辑 CalDAV 配置",
+      "serverUrl": "服务器网址",
+      "enabled": "已启用",
+      "disabled": "已停用",
+      "editButton": "编辑",
+      "deleteButton": "删除",
+      "advancedSettings": "高级设置",
+      "timezone": "时区：{timezone}",
+      "connectionStatus": {
+        "connected": "已连接",
+        "checking": "正在检查…",
+        "disconnected": "未连接"
+      }
+    },
+    "deleteModal": {
+      "title": "删除 CalDAV 配置",
+      "confirmMessage": "确定要删除 CalDAV 配置吗？",
+      "deleteEventsLabel": "删除已同步的日程",
+      "deleteEventsDescription": "移除同步时在 CalDAV 日历中创建的所有日程",
+      "confirmButton": "删除"
+    },
+    "syncStatus": {
+      "title": "同步状态",
+      "syncNow": "立即同步",
+      "clearFilter": "清除筛选",
+      "clickToFilter": "点击状态标签即可筛选",
+      "showingItems": "第 {start}–{end} 项，共 {total} 项",
+      "tableHeaders": {
+        "item": "项目",
+        "type": "类型",
+        "date": "日期",
+        "meal": "餐次",
+        "status": "状态",
+        "lastSync": "上次同步",
+        "error": "错误"
+      },
+      "statuses": {
+        "synced": "已同步",
+        "pending": "待同步",
+        "failed": "失败",
+        "removed": "已移除"
+      },
+      "emptyFiltered": "没有处于此状态的项目",
+      "emptyDefault": "暂无同步记录",
+      "errorDetails": "错误详情",
+      "pagination": "第 {current} 页，共 {total} 页",
+      "paginationLabel": "同步状态分页"
+    }
+  },
+  "ingredients": {
+    "title": "食材",
+    "sheetTitle": "食材",
+    "loadFailed": "无法加载此食材",
+    "loadOffline": "请联网查看此食材",
+    "search": "搜索食材",
+    "searchMatch": "匹配方式",
+    "searchIn": "搜索范围",
+    "searchMatches": {
+      "contains": "包含",
+      "exact": "精确匹配"
+    },
+    "searchFields": {
+      "name": "名称",
+      "translations": "译名",
+      "parent": "上级食材"
+    },
+    "flaggedOnly": "仅显示待确认项",
+    "flagged": "待确认",
+    "flagReasons": {
+      "unknown": "Norish 无法确定这是否是一种独立的食材。",
+      "unknown-food": "名称中没有与已知食材相同的词，因此未向 AI 查询。",
+      "ai-unsure": "AI 无法确定这是否是已有的食材。",
+      "food-gone": "AI 匹配到了一种食材，但在添加此名称前，该食材已被合并。",
+      "upgrade": "没有匹配到已知食材。",
+      "seed-ambiguous": "食材库中有多个可能的匹配项。",
+      "ai-junk": "AI 认为这可能是厨具或菜谱中的一段文字等非食材内容。"
+    },
+    "emptyFlagged": "暂无待确认项",
+    "rename": "重命名",
+    "delete": "删除",
+    "deleteTitle": "删除“{name}”？",
+    "deleteConfirm": "相关译名和你家为此食材补充的信息也会一并删除。",
+    "deleteTouches": {
+      "recipeLines": "{count, plural, other {# 行菜谱内容会保留原文，解除食材关联}}",
+      "groceries": "{count, plural, other {# 个购物项会保留原文，解除食材关联}}",
+      "pantry": "{count, plural, other {将移除 # 条食材库存记录}}"
+    },
+    "markDistinct": "标为独立食材",
+    "summary": "{spellings, plural, other {# 种写法}}{kinds, plural, =0 {} other {，# 个子类}}{parent, select, none {} other {，上级食材：{parent}}}",
+    "addAlias": "添加写法",
+    "removeAlias": "移除“{alias}”",
+    "mergeInto": "合并到…",
+    "merge": "合并",
+    "mergedToast": "“{name}”已成为“{into}”的译名。如需撤销，请打开“{into}”，将“{name}”移出。",
+    "mergeTitle": "“{name}”将不再单独列出，改为所选食材的译名。",
+    "moveTo": "移至",
+    "move": "移动",
+    "moveAlias": "移动“{alias}”",
+    "moveTitle": "将“{alias}”移至其他食材。",
+    "newIngredient": "设为独立食材",
+    "pickIngredient": "搜索食材",
+    "pickerHint": "输入关键词搜索食材库",
+    "pickerSearching": "正在搜索…",
+    "pickerEmpty": "未找到食材",
+    "setParent": "设置上级食材…",
+    "parentTitle": "选择“{name}”所属的食材类别。",
+    "clearParent": "移除上级食材",
+    "nameSection": "名称",
+    "parentSection": "上级食材",
+    "spellingsSection": "不同写法",
+    "shownAs": "在你的界面中显示为“{name}”",
+    "changeParent": "更改上级食材…",
+    "spellingsCount": "{count, plural, other {# 种写法}}",
+    "dataSources": {
+      "title": "数据来源",
+      "notice": "食材库的初始数据来自 <off>Open Food Facts</off> 的食材分类体系，遵循 <odbl>Open Database License（ODbL）</odbl>。Norish 据此建立的食材库也采用同一许可协议。",
+      "nutritionNotice": "每 100 克的营养数据来自 <ciqual>CIQUAL 2025</ciqual> 和 CALNUT（ANSES）、<usda>USDA FoodData Central</usda> 以及 <cofid>CoFID</cofid>，通过 Open Food Facts 为食材分配的编码关联。家庭自行修正的数值仅代表该家庭的记录，与原始数据集无关。",
+      "download": "下载食材库（JSON）",
+      "downloadOffline": "联网后即可下载食材库。",
+      "downloadFailed": "无法下载食材库。"
+    },
+    "nutrition": {
+      "section": "营养成分",
+      "per100g": "每 100 克",
+      "calories": "热量",
+      "fat": "脂肪",
+      "carbs": "碳水化合物",
+      "protein": "蛋白质",
+      "kcal": "{value} 千卡",
+      "grams": "{value} 克",
+      "spoonGrams": {
+        "teaspoon": "每小勺 {value} 克",
+        "tablespoon": "每大勺 {value} 克",
+        "cup": "每杯 {value} 克",
+        "hundredMl": "每 100 毫升重 {value} 克"
+      },
+      "none": "Norish 暂无此食材的营养数据，可通过“修正”补充。",
+      "noNumbers": "暂无每 100 克的营养数据。",
+      "borrowed": "来自{name}：{source}",
+      "source": {
+        "code": "{food} · {dataset}",
+        "fix": "{food} · {dataset}，由 Norish 选择",
+        "name": "{food} · {dataset}，按名称匹配",
+        "householdFood": "{food} · {dataset}，由你家选择",
+        "household": "你家记录的数据",
+        "taxonomy": "Open Food Facts",
+        "ai": "由 AI 估算"
+      },
+      "correct": "修正",
+      "correctTitle": "修正“{name}”的数据",
+      "facts": {
+        "numbers": "每 100 克",
+        "pieceWeight": "单件"
+      },
+      "useSources": "未修正",
+      "pickFood": "选用数据集中的食材",
+      "typeLabel": "按营养标签填写",
+      "label": {
+        "calories": "热量（千卡）",
+        "fat": "脂肪（克）",
+        "carbs": "碳水化合物（克）",
+        "protein": "蛋白质（克）",
+        "pieceGrams": "单件重量（克）",
+        "spoonGrams": {
+          "teaspoon": "一小勺的重量（克）",
+          "tablespoon": "一大勺的重量（克）",
+          "cup": "一杯的重量（克）",
+          "hundredMl": "100 毫升的重量（克）"
+        }
+      },
+      "overHundred": "每 100 克中，脂肪、碳水化合物与蛋白质的总量不能超过 100 克。",
+      "searchFood": "搜索数据集，例如半脱脂牛奶",
+      "foodHint": "输入食材名称中的几个关键词",
+      "searchingFoods": "正在搜索…",
+      "noFoods": "数据集中没有同时包含这些关键词的食材。",
+      "remove": "移除家庭修正值",
+      "saved": "已保存修正值",
+      "removed": "已恢复数据集中的数值",
+      "errors": {
+        "title": "无法保存修正值",
+        "unknown-food": "Norish 中已没有该数据集的这项食材。",
+        "empty": "请至少修正三项中的一项。",
+        "not-found": "此食材已不存在。",
+        "unknown": "出了点问题，请重试。"
+      },
+      "onePieceLabel": "一件",
+      "spoon": {
+        "teaspoon": "一小勺",
+        "tablespoon": "一大勺",
+        "cup": "一杯",
+        "hundredMl": "100 毫升"
+      },
+      "spoonAsk": "添加重量",
+      "summary": "每 100 克含 {value} 千卡",
+      "summaryNone": "暂无营养数据",
+      "current": "当前为 {value} · {source}",
+      "currentNone": "Norish 暂无相关数据"
+    },
+    "errors": {
+      "title": "无法修改食材",
+      "forbidden": "你无权编辑此食材",
+      "not-found": "此食材已不存在",
+      "name-taken": "已有同名食材",
+      "spelling-taken": "此译名已用于其他食材",
+      "last-alias": "每种食材至少要保留一个译名",
+      "same-ingredient": "食材不能与自身合并",
+      "cycle": "食材不能设为自身的子类",
+      "empty": "输入名称",
+      "unknown": "出了点问题，请重试。"
+    },
+    "uses": {
+      "show": "查看使用情况",
+      "title": "“{name}”的使用情况",
+      "recipes": "菜谱",
+      "groceries": "购物清单",
+      "done": "已购",
+      "repeats": "定期购买",
+      "pantry": "已有库存",
+      "none": "已无任何项目使用此食材"
+    },
+    "keepAlias": "保留“{alias}”",
+    "junkTitle": "将“{alias}”标为非食材？",
+    "junkBody": "其他食材均未使用此译名。新菜谱会跳过标为非食材的文字。",
+    "junkRemove": "仅移除",
+    "junkMark": "非食材",
+    "expandKinds": "显示“{name}”的子类",
+    "collapseKinds": "隐藏“{name}”的子类",
+    "layoutSection": "布局",
+    "asTree": "分层显示",
+    "showOnly": "仅显示",
+    "standaloneOnly": "无上级也无子类",
+    "changedByAI": {
+      "title": "AI 已修改",
+      "open": "{count, plural, =0 {AI 已修改} other {AI 已修改 · # 项待确认}}",
+      "openCompact": "{count, plural, =0 {AI 已修改} other {# 项待确认}}",
+      "unsure": "不确定",
+      "sure": "已修改",
+      "empty": "过去一个月内 AI 未做任何修改。",
+      "keep": "保留",
+      "undo": "撤销",
+      "keepAll": "全部保留",
+      "undoAll": "全部撤销",
+      "clear": "清除",
+      "merge": "已将“{from}”合并至此",
+      "parent": "已归入“{of}”",
+      "parentDropped": "已从“{of}”移出",
+      "plainName": "原名为“{from}”",
+      "notAFood": "已判定为非食材并删除。菜谱和购物清单中的原文仍会保留。",
+      "spellingRemoved": "已移除译名“{from}”",
+      "spellingMoved": "已将译名“{from}”移至“{of}”",
+      "toCheck": "{count, plural, other {# 项待确认}}"
+    },
+    "icon": {
+      "change": "更换图标",
+      "upload": "上传图片",
+      "remove": "移除图标",
+      "failed": "无法将此图片制作为图标。",
+      "generate": "使用 AI 生成",
+      "generateFailed": "无法生成图标。"
+    },
+    "keepDistinct": "保留为独立食材",
+    "offline": "联网后即可修改此食材。"
+  },
+  "admin": {
+    "shareLinks": {
+      "title": "分享链接管理",
+      "description": "查看并管理此实例中的所有公开链接。",
+      "empty": "未找到分享链接。",
+      "inactive": "未生效",
+      "table": {
+        "name": "名称",
+        "kind": "类型",
+        "owner": "所有者",
+        "status": "状态",
+        "created": "创建时间",
+        "expires": "到期时间",
+        "actions": "操作"
+      },
+      "revokeModal": {
+        "title": "撤销链接",
+        "message": "撤销后，“{name}”的这条链接将失效，重新启用后即可恢复。",
+        "finalMessage": "撤销后，“{name}”的这条链接将永久失效，无法重新启用。",
+        "confirm": "撤销"
+      },
+      "reactivateModal": {
+        "title": "重新启用链接",
+        "message": "“{name}”的这条链接将恢复有效。",
+        "confirm": "重新启用"
+      },
+      "deleteModal": {
+        "title": "删除链接",
+        "message": "删除“{name}”的这条分享链接？此操作无法撤销。",
+        "confirm": "删除链接"
+      }
+    },
+    "general": {
+      "title": "常规",
+      "allowRegistration": "允许新用户注册",
+      "registrationDescription": "关闭后，仅已有账号的用户可以登录",
+      "locales": "已启用的语言",
+      "localesDescription": "选择可供用户使用的语言",
+      "defaultLocale": "默认语言",
+      "defaultLocaleDescription": "新用户默认使用的语言，也用于语言回退",
+      "atLeastOneLocale": "至少需要启用一种语言"
+    },
+    "users": {
+      "title": "用户",
+      "description": "管理此服务器上的所有用户账号。",
+      "table": {
+        "user": "用户",
+        "role": "角色",
+        "household": "家庭",
+        "joined": "加入时间",
+        "actions": "操作"
+      },
+      "roles": {
+        "owner": "所有者",
+        "admin": "管理员"
+      },
+      "loading": "正在加载用户…",
+      "empty": "还没有用户。",
+      "loadFailed": "无法加载用户列表。",
+      "actions": {
+        "makeAdmin": "设为管理员",
+        "revokeAdmin": "撤销管理员权限",
+        "delete": "删除用户"
+      },
+      "deleteTitle": "删除用户“{name}”？",
+      "deleteConfirm": "此操作会永久删除该用户的账号，并将其移出所在家庭。此操作无法撤销。",
+      "countSummary": "{count, plural, other {共 # 位用户}}"
+    },
+    "registration": {
+      "title": "注册",
+      "allowRegistration": "允许新用户注册",
+      "description": "关闭后，仅已有账号的用户可以登录"
+    },
+    "permissions": {
+      "title": "权限",
+      "description": "设置家庭以外的用户查看和修改该家庭菜谱及菜谱集的权限。服务器管理员同样受此限制。",
+      "recipes": "菜谱",
+      "viewRecipes": "查看菜谱",
+      "viewDescription": "谁可以在首页看到菜谱",
+      "editRecipes": "编辑菜谱",
+      "editDescription": "谁可以修改菜谱详情",
+      "deleteRecipes": "删除菜谱",
+      "deleteDescription": "谁可以删除菜谱",
+      "levels": {
+        "everyone": "所有人",
+        "everyoneDescription": "所有已登录用户",
+        "household": "家庭",
+        "householdDescription": "菜谱所有者及其家庭成员"
+      },
+      "note": "购物清单和日历始终按家庭管理，家庭成员可以相互编辑或删除对方的条目。"
+    },
+    "system": {
+      "title": "系统设置",
+      "cleanup": {
+        "label": "保留月数",
+        "description": "删除早于指定月数的用餐安排"
+      },
+      "server": {
+        "restartLabel": "重启服务器",
+        "restartDescription": "应用需要重启才能生效的配置更改",
+        "restartButton": "重启服务器"
+      },
+      "masterKey": {
+        "label": "轮换主密钥",
+        "description": "使用新密钥重新加密所有数据，并停用旧密钥",
+        "button": "轮换主密钥",
+        "pinned": "已设置 <code>MASTER_KEY</code>，请通过环境变量轮换密钥。将当前密钥移至 <code>MASTER_KEY_PREVIOUS</code>，设置新的 <code>MASTER_KEY</code>，然后重启。"
+      }
+    },
+    "restart": {
+      "title": "重启服务器",
+      "confirmMessage": "确定要重启服务器吗？",
+      "importantTitle": "请注意：",
+      "warning1": "所有当前连接都会断开",
+      "warning2": "服务器将有几秒钟无法访问",
+      "warning3": "请确保部署配置中已设置 <code>restart: always</code>，否则服务器不会自动恢复运行",
+      "confirmButton": "重启"
+    },
+    "rotateMasterKey": {
+      "title": "轮换主密钥",
+      "confirmMessage": "服务器将写入新的主密钥并重启。启动时，服务器会使用新密钥重新加密所有数据。",
+      "sessions": "所有会话都会结束，包括你在内的所有用户都需要重新登录",
+      "shareLinks": "0.28 版本之前创建的分享链接将失效，之后只能删除",
+      "confirmButton": "轮换"
+    },
+    "authProviders": {
+      "title": "身份验证服务商",
+      "requiresRestart": "需要重启",
+      "description": "配置用户可用的登录方式。",
+      "passwordAuth": {
+        "title": "邮箱和密码",
+        "description": "允许用户使用邮箱和密码登录"
+      },
+      "oauthDescription": "配置用于单点登录（SSO）的 OAuth 服务商。",
+      "oidc": {
+        "title": "OIDC 服务商",
+        "subtitle": "通用 OpenID Connect",
+        "fields": {
+          "name": "服务商名称",
+          "namePlaceholder": "例如：Authentik、Keycloak",
+          "issuer": "签发者网址",
+          "issuerPlaceholder": "https://your-idp.com",
+          "clientId": "客户端 ID",
+          "clientSecret": "客户端密钥",
+          "wellknown": "Well-known 网址（选填）",
+          "wellknownPlaceholder": "留空则根据签发者网址自动推导"
+        },
+        "claimMapping": {
+          "title": "声明映射",
+          "description": "根据身份提供商的用户组声明分配管理员权限和所属家庭。",
+          "securityWarning": "警告：启用声明映射后，身份提供商将能控制管理员权限和家庭成员归属。请仅在完全信任 OIDC 服务商且已正确配置用户组声明时启用。",
+          "scopes": "附加授权范围",
+          "scopesPlaceholder": "groups, roles",
+          "scopesDescription": "额外请求的 OAuth 授权范围，以逗号分隔（例如 Keycloak 的 groups）",
+          "groupsClaim": "用户组声明",
+          "groupsClaimDescription": "包含用户组或角色的声明名称",
+          "adminGroup": "管理员组",
+          "adminGroupDescription": "授予服务器管理员权限的组名（不区分大小写）",
+          "householdPrefix": "家庭组前缀",
+          "householdPrefixDescription": "家庭组名称的前缀（例如 norish_household_family 对应家庭“family”）"
+        }
+      },
+      "github": {
+        "title": "GitHub",
+        "subtitle": "GitHub OAuth",
+        "fields": {
+          "clientId": "客户端 ID",
+          "clientSecret": "客户端密钥"
+        }
+      },
+      "google": {
+        "title": "Google",
+        "subtitle": "Google OAuth",
+        "fields": {
+          "clientId": "客户端 ID",
+          "clientIdPlaceholder": "*.apps.googleusercontent.com",
+          "clientSecret": "客户端密钥"
+        }
+      },
+      "form": {
+        "testSuccess": "连接成功",
+        "removeTitle": "移除 {provider}",
+        "removeConfirm": "确定要移除此服务商吗？"
+      },
+      "envBadge": {
+        "db": "由数据库管理",
+        "env": "由环境变量管理"
+      }
+    },
+    "contentDetection": {
+      "title": "内容识别",
+      "description": "配置从网页识别和解析菜谱的方式。",
+      "contentIndicators": {
+        "title": "内容特征",
+        "subtitle": "用于识别菜谱页面的关键词",
+        "description": "结构特征用于识别结构化菜谱数据（JSON-LD、微数据）。内容特征是提示网页可能包含菜谱的关键词。",
+        "timersEnabled": {
+          "title": "启用菜谱计时器",
+          "description": "在菜谱中识别并显示交互式计时器"
+        }
+      },
+      "units": {
+        "title": "计量单位",
+        "subtitle": "解析食材用量时使用的单位定义",
+        "description": "定义计量单位及其缩写、复数形式和其他写法，用于解析食材用量。"
+      },
+      "ingredientWords": {
+        "title": "食材用词",
+        "subtitle": "按语言设置食材名称解析用词",
+        "description": "匹配食材名称时要忽略的词或词尾，例如“切碎的”“大号”或“onions”末尾的“s”。"
+      },
+      "recurrence": {
+        "title": "重复规则",
+        "subtitle": "用于识别重复购物项的自然语言模式",
+        "description": "按语言设置表示定期购买的词语，例如“every week”或“om de dag”。"
+      },
+      "timerKeywords": {
+        "title": "计时关键词",
+        "subtitle": "用于识别计时器的时间单位关键词",
+        "description": "设置用于从制作步骤中识别计时器的关键词，支持多种语言。",
+        "enableToggle": "启用计时器识别",
+        "keywordRequired": "小时、分钟或秒中至少要填写一个关键词",
+        "hoursLabel": "小时关键词",
+        "hoursPlaceholder": "小时, 钟头, hour, hours, hr, hrs, h",
+        "hoursHelp": "表示小时的关键词，如 hour、stunde、heure、uur",
+        "minutesLabel": "分钟关键词",
+        "minutesPlaceholder": "分钟, 分, minute, minutes, min, mins, m",
+        "minutesHelp": "表示分钟的关键词，如 minute、minuten、minuut",
+        "secondsLabel": "秒关键词",
+        "secondsPlaceholder": "秒, second, seconds, sec, secs, s",
+        "secondsHelp": "表示秒的关键词，如 second、sekunde、seconde",
+        "unsavedChanges": "有未保存的更改"
+      }
+    },
+    "aiProcessing": {
+      "title": "AI 与内容处理",
+      "description": "配置用于提取菜谱和处理视频的 AI 功能。",
+      "aiConfig": {
+        "title": "AI 配置",
+        "subtitle": "菜谱解析与提取"
+      },
+      "video": {
+        "title": "视频处理",
+        "subtitle": "社交媒体视频提取与语音转录"
+      },
+      "imageGeneration": {
+        "title": "图片生成",
+        "subtitle": "为没有配图的菜谱生成菜品图片"
+      },
+      "decisionModel": {
+        "title": "决策模型",
+        "subtitle": "以较低成本快速回答有固定选项的问题"
+      },
+      "prompts": {
+        "title": "提示词",
+        "subtitle": "自定义 AI 处理菜谱时使用的指令"
+      },
+      "bulkEnrichment": {
+        "title": "批量智能补全",
+        "subtitle": "对所有菜谱执行已启用的智能补全操作",
+        "description": "将所有已启用的补全任务加入队列",
+        "button": "智能补全",
+        "confirmTitle": "对所有菜谱执行智能补全？",
+        "confirmMessage": "这会为服务器上的每道菜谱安排 AI 任务。凡是已开启自动补全的项目，都会在缺少数据时执行。",
+        "replaceExisting": "覆盖已有数据",
+        "replaceExistingDescription": "重新生成分类、营养成分、菜品起源和步骤关联食材，即使菜谱中已有这些数据。标签和过敏原提示只会追加。",
+        "replaceWarning": "此操作无法撤销。系统没有记录哪些数据来自 AI，因此你手动填写的内容也会被替换，包括手动关联到步骤的食材。",
+        "costWarning": "此操作可能产生较高费用。菜谱较多时可能耗时较长，若使用付费 AI 服务，还可能消耗大量额度。",
+        "confirmButton": "运行",
+        "confirmButtonReplace": "替换",
+        "started": "已在后台启动，可在任务监控中查看进度。",
+        "aiDisabled": "此服务器尚未开启 AI，请先启用。",
+        "error": "无法启动批量智能补全",
+        "imageCount": "{count, plural, =0 {本次处理不会生成图片。} other {本次处理将生成 # 张图片。}}"
+      },
+      "ingredientCatalogue": {
+        "title": "食材库",
+        "subtitle": "AI 如何处理新食材",
+        "automatic": "自动处理新食材",
+        "automaticDescription": "选择食材加入食材库时由 AI 执行的操作。",
+        "automaticPlaceholder": "不自动执行任何操作",
+        "kinds": {
+          "cleanUp": "整理新食材",
+          "cleanUpDescription": "合并不同写法，设置上级食材和常用名，移除非食材内容",
+          "nutrition": "补全缺失的营养数据",
+          "nutritionDescription": "食材缺少营养数据时，估算每 100 克的宏量营养素含量",
+          "conversions": "补全缺失的换算数据",
+          "conversionsDescription": "食材缺少换算数据时，估算密度和单件重量",
+          "icon": "为缺少图标的食材生成图标",
+          "iconDescription": "仅在食材本身和上级食材都没有可用图标时生成"
+        },
+        "cleanUpCatalogue": {
+          "title": "整理食材库",
+          "description": "让 AI 检查食材库中已有的食材。",
+          "running": "正在整理，可在任务队列中查看进度。",
+          "button": "整理食材库",
+          "intro": "AI 会合并不同写法，设置上级食材和常用名，并移除非食材内容。所有更改都会列在“AI 已修改”中，可逐项撤销。",
+          "scopeLabel": "选择食材范围",
+          "scopes": {
+            "recipe-foods": "来自菜谱的食材",
+            "recipe-foods-description": "从菜谱导入且尚未人工确认的食材",
+            "whole-catalogue": "整个食材库",
+            "whole-catalogue-description": "检查所有食材，包括内置食材。此次操作会覆盖人工确认或撤销的结果，但不会删除内置食材。"
+          },
+          "count": "{count, plural, other {将交由 AI 检查 # 种食材。}}",
+          "start": "开始整理",
+          "started": "{count, plural, other {正在整理 # 种食材}}",
+          "error": "无法启动整理任务"
+        },
+        "fillGaps": {
+          "title": "补全缺失信息",
+          "description": "让 AI 补全食材缺失的信息。",
+          "running": "正在补全，可在任务队列中查看进度。",
+          "button": "补全缺失信息",
+          "intro": "AI 会逐一检查食材库中的食材，只补全食材自身缺少的数据，已有数据会保留。",
+          "kindsLabel": "补全内容",
+          "kinds": {
+            "nutrition": "营养成分",
+            "conversions": "换算数据",
+            "icons": "图标"
+          },
+          "count": "{count, plural, =0 {无需补全} other {# 种食材}}",
+          "start": "开始补全",
+          "started": "正在补全，可在任务队列中查看进度。",
+          "error": "无法启动补全任务"
+        }
+      }
+    },
+    "aiConfig": {
+      "enableAI": "启用 AI 功能",
+      "enableAIDescription": "使用 AI 从非结构化内容中提取菜谱",
+      "configureWarning": "请在下方配置 AI 服务商以启用 AI 功能。",
+      "provider": "AI 服务商",
+      "providers": {
+        "openai": "OpenAI",
+        "azure": "Azure OpenAI",
+        "anthropic": "Anthropic",
+        "google": "Google AI",
+        "mistral": "Mistral AI",
+        "deepseek": "DeepSeek",
+        "perplexity": "Perplexity",
+        "groq": "Groq",
+        "ollama": "Ollama（本地）",
+        "lmStudio": "LM Studio（本地）",
+        "genericOpenai": "通用 OpenAI 兼容服务"
+      },
+      "endpointUrl": "端点网址",
+      "azureEndpoint": "Azure 资源网址（选填）",
+      "azureEndpointDescription": "自定义 Azure OpenAI 端点，留空使用默认值。",
+      "model": "模型",
+      "visionModel": "视觉模型（选填）",
+      "visionModelDescription": "可为图片识别等视觉任务单独指定模型，留空则使用上方的模型。",
+      "apiKey": "API 密钥",
+      "apiKeyPlaceholder": "输入 API 密钥",
+      "temperature": "温度：{value}",
+      "temperatureLabel": "温度",
+      "temperatureHint": "值越低，回答越集中；值越高，回答越有创意",
+      "maxTokens": "最大 Token 数",
+      "requestTimeout": "请求超时时间（毫秒）",
+      "alwaysUseAI": "始终使用 AI 导入",
+      "alwaysUseAIDescription": "跳过结构化解析器，仅使用 AI 提取菜谱",
+      "connectionSuccess": "连接成功",
+      "vision": "视觉",
+      "automaticEnrichment": "自动补全新菜谱",
+      "automaticEnrichmentDescription": "选择添加菜谱时自动执行的 AI 补全操作。成员仍可手动逐项运行。",
+      "automaticEnrichmentPlaceholder": "不自动执行任何操作",
+      "automaticEnrichmentKinds": {
+        "autoTagging": "自动添加标签",
+        "autoTaggingDescription": "为新菜谱添加 AI 推荐的标签，保留已有标签",
+        "allergyDetection": "过敏原识别",
+        "allergyDetectionDescription": "导入菜谱时自动添加过敏原相关标签",
+        "autoCategorization": "自动分类",
+        "autoCategorizationDescription": "为尚未分类的新菜谱设置餐次分类",
+        "nutritionEstimation": "营养成分估算",
+        "nutritionEstimationDescription": "为未提供营养数据的新菜谱估算热量、脂肪、碳水化合物和蛋白质",
+        "recipeProvenance": "菜品起源",
+        "recipeProvenanceDescription": "推断新菜谱的来源国家、地区和菜系，撰写简短说明，仅补全缺失内容",
+        "ingredientLinking": "食材关联",
+        "ingredientLinkingDescription": "为尚未关联食材的步骤关联所用食材",
+        "imageGeneration": "图片生成",
+        "imageGenerationDescription": "为完全没有图片的新菜谱生成菜品配图"
+      },
+      "tagStrategy": "标签使用规则",
+      "tagStrategyDescription": "设置自动添加标签时可用的标签范围，自动运行和手动运行均适用",
+      "tagStrategies": {
+        "predefined": "仅使用预设标签",
+        "predefinedDb": "使用预设和已有标签",
+        "freeform": "允许 AI 创建新标签"
+      },
+      "cuisineStrategy": "菜系使用规则",
+      "cuisineStrategyDescription": "推断菜品起源时，是否允许 AI 添加新菜系",
+      "cuisineStrategies": {
+        "existing": "仅使用已有菜系",
+        "extend": "允许 AI 添加新菜系"
+      }
+    },
+    "modelListing": {
+      "empty": "未获取到模型。请检查 API 密钥或端点，也可手动输入模型名称。",
+      "refused": "{provider} 拒绝了请求（{status}），请检查 API 密钥。",
+      "unreachable": "无法连接到 {provider}，请检查端点。"
+    },
+    "videoConfig": {
+      "enableVideo": "启用视频解析",
+      "enableVideoDescription": "从 TikTok、Instagram、YouTube Shorts、Facebook、Pinterest 等平台提取菜谱",
+      "configureWarning": "请在下方配置语音转录服务商以启用视频处理。",
+      "aiDisabledWarning": "请先启用 AI 功能，再开启视频处理。",
+      "maxLength": "视频时长上限（秒）",
+      "maxLengthDescription": "视频越长，处理所需的时间和资源越多",
+      "maxFileSize": "视频文件大小上限",
+      "maxFileSizeUnit": "MB",
+      "maxFileSizeDescription": "允许下载的视频文件最大体积",
+      "ytDlpVersion": "yt-dlp 版本",
+      "ytDlpVersionDescription": "此服务器正在运行的 yt-dlp 版本，无法在此修改。",
+      "ytDlpVersionMissing": "未找到 yt-dlp 可执行文件",
+      "ytDlpVersionUnknown": "无法检查",
+      "ytDlpVersionLoading": "正在检查…",
+      "ytDlpProxy": "yt-dlp 代理",
+      "ytDlpProxyDescription": "供 yt-dlp 使用的 HTTP/SOCKS5 代理",
+      "transcription": "语音转录",
+      "transcriptionDescription": "将视频中的语音转为文字，用于提取菜谱",
+      "transcriptionProvider": "语音转录服务商",
+      "transcriptionProviders": {
+        "disabled": "已停用",
+        "openai": "OpenAI Whisper",
+        "groq": "Groq Whisper",
+        "mistral": "Mistral Voxtral",
+        "azure": "Azure OpenAI Whisper",
+        "ollama": "Ollama",
+        "genericOpenai": "通用 OpenAI 兼容服务"
+      },
+      "transcriptionEndpoint": "端点网址",
+      "transcriptionEndpointPlaceholderGeneric": "http://localhost:8000（faster-whisper-server）或 http://localhost:8080（LocalAI）",
+      "transcriptionEndpointDescription": "支持 Whisper 的 OpenAI 兼容端点，或 Ollama 端点",
+      "transcriptionModel": "模型",
+      "transcriptionModelDescription": "用于语音转录的模型",
+      "transcriptionModelPlaceholder": "选择或输入模型名称",
+      "transcriptionApiKey": "API 密钥",
+      "transcriptionApiKeyDescription": "未设置时使用 AI 配置中的 API 密钥",
+      "transcriptionApiKeyPlaceholder": "留空则使用 AI 配置中的密钥",
+      "transcriptionApiKeyOptional": "API 密钥（选填）",
+      "transcriptionApiKeyOptionalDescription": "大多数本地 Whisper 服务器无需 API 密钥",
+      "transcriptionApiKeyOptionalPlaceholder": "使用本地服务器时可留空"
+    },
+    "pageRenderers": {
+      "title": "网页渲染器",
+      "description": "普通请求无法读取网页时，依次尝试 Obscura、Chromium 浏览器和验证处理服务。",
+      "obscura": "Obscura",
+      "obscuraDescription": "Norish 随附的无头浏览器。",
+      "obscuraEndpoint": "Obscura 端点",
+      "cdpToken": "CDP 令牌",
+      "cdpTokenDescription": "与 obscura 服务中设置的令牌相同。",
+      "chromium": "Chromium 浏览器",
+      "chromiumDescription": "支持 CDP 端点的任意 Chromium 浏览器。",
+      "chromiumEndpoint": "Chromium 端点",
+      "solver": "FlareSolverr 或 Byparr",
+      "solverDescription": "浏览器无法读取网页时尝试使用此服务。网站认证令牌不会发送给此服务。",
+      "solverEndpoint": "验证处理服务端点",
+      "allowPrivateAddresses": "允许访问内网地址",
+      "allowPrivateAddressesDescription": "允许导入时访问本地网络。无论此项如何设置，Obscura 都会拒绝内网地址。",
+      "navigationTimeout": "页面加载超时时间（毫秒）",
+      "navigationTimeoutDescription": "渲染器加载网页的最长等待时间。",
+      "connectionSuccess": "连接成功"
+    },
+    "imageGenerationConfig": {
+      "description": "大多数 AI 服务商不支持绘图，因此需要单独配置图片生成服务。",
+      "provider": "图片生成服务商",
+      "providers": {
+        "disabled": "已停用",
+        "openai": "OpenAI",
+        "google": "Google AI",
+        "azure": "Azure OpenAI",
+        "ollama": "Ollama（本地）",
+        "lmStudio": "LM Studio",
+        "genericOpenai": "通用 OpenAI 兼容服务"
+      },
+      "endpoint": "端点网址",
+      "endpointOptional": "可选：自定义 Azure 资源网址",
+      "apiKey": "API 密钥",
+      "apiKeyPlaceholder": "输入 API 密钥…",
+      "apiKeyInherited": "正在使用 AI 配置中的 API 密钥。",
+      "model": "图片生成模型",
+      "modelPlaceholder": "例如：gpt-image-1",
+      "modelDescription": "用于绘制图片的模型。请选择图片生成模型，文本模型无法用于绘图。",
+      "fallbackHint": "与 AI 配置中的服务商相同。此处未填写的端点和 API 密钥将沿用 AI 配置。"
+    },
+    "decisionConfig": {
+      "provider": "决策服务商",
+      "providers": {
+        "disabled": "已停用",
+        "typesafe": "TypeSafe AI"
+      },
+      "apiKey": "API 密钥",
+      "apiKeyPlaceholder": "输入 API 密钥…",
+      "apiKeyDescription": "从你在 typesafe.ai 的账号中获取密钥",
+      "model": "决策模型",
+      "endpoint": "端点网址",
+      "endpointDescription": "使用代理或网关时填写，否则留空。",
+      "uses": "决策模型用途",
+      "usesPlaceholder": "不使用",
+      "useNames": {
+        "autoCategorization": "自动分类",
+        "autoCategorizationDescription": "判断菜谱属于家庭已有分类中的哪一类",
+        "autoTagging": "自动添加标签",
+        "autoTaggingDescription": "从预设列表中挑选标签，并逐一确认 AI 推荐的标签",
+        "allergyDetection": "过敏原识别",
+        "allergyDetectionDescription": "判断菜谱中含有哪些家庭成员的过敏原",
+        "recipeProvenance": "菜品起源",
+        "recipeProvenanceDescription": "撰写说明前确定来源国家和菜系",
+        "groceryLinking": "购物项关联",
+        "groceryLinkingDescription": "对商店提供的商品排序，并关联有把握匹配的商品",
+        "ingredientResolution": "食材识别",
+        "ingredientResolutionDescription": "判断新食材名称是否对应 Norish 已知的食材",
+        "validateEnrichments": "验证补全结果",
+        "validateEnrichmentsDescription": "在写入前核查每次智能补全生成的信息"
+      },
+      "connectionSuccess": "连接成功"
+    },
+    "promptsConfig": {
+      "recipeExtraction": "菜谱提取提示词",
+      "recipeExtractionDescription": "从网页或视频转录文本中提取菜谱数据时使用。",
+      "recipeExtractionPlaceholder": "输入菜谱提取提示词…",
+      "imageExtraction": "图片提取提示词",
+      "imageExtractionDescription": "从上传的图片中提取菜谱数据时使用，例如食谱书照片或菜谱卡片。",
+      "imageExtractionPlaceholder": "输入图片提取提示词…",
+      "unitConversion": "单位换算提示词",
+      "unitConversionDescription": "在公制与美制之间换算菜谱用量时使用。可用变量：sourceSystem、targetSystem、units",
+      "unitConversionPlaceholder": "输入单位换算提示词…",
+      "nutritionEstimation": "营养成分估算提示词",
+      "nutritionEstimationDescription": "估算菜谱营养成分时使用。可用变量：recipeName、servings、ingredients",
+      "nutritionEstimationPlaceholder": "输入营养成分估算提示词…",
+      "autoTagging": "自动添加标签提示词",
+      "autoTaggingDescription": "为导入的菜谱生成标签时使用。请在此定义标签规则和预设标签列表。",
+      "autoTaggingPlaceholder": "输入自动添加标签提示词…",
+      "autoCategorization": "自动分类提示词",
+      "autoCategorizationDescription": "将菜谱归入家庭设置的分类时使用。",
+      "autoCategorizationPlaceholder": "输入自动分类提示词…",
+      "allergyDetection": "过敏原识别提示词",
+      "allergyDetectionDescription": "检查菜谱食材中是否含有家庭设置的过敏原时使用。",
+      "allergyDetectionPlaceholder": "输入过敏原识别提示词…",
+      "recipeProvenance": "菜品起源提示词",
+      "recipeProvenanceDescription": "推断菜品起源时使用。生成的说明与菜谱原文使用相同的语言。可用变量：recipeName、description、ingredients",
+      "recipeProvenancePlaceholder": "输入菜品起源提示词…",
+      "ingredientLinking": "食材关联提示词",
+      "ingredientLinkingDescription": "将每个步骤与所用食材关联时使用。",
+      "ingredientLinkingPlaceholder": "输入将食材关联到步骤的提示词…",
+      "ingredientResolution": "食材识别提示词",
+      "ingredientResolutionDescription": "AI 读取新食材名称时，系统会在提示词后附上名称和上级食材，交由语言模型判断该名称代表一种食材、多种食材，还是非食材。",
+      "ingredientResolutionPlaceholder": "输入识别食材名称的提示词…",
+      "ingredientMatch": "食材匹配提示词",
+      "ingredientMatchDescription": "当 AI 给出的名称匹配到多种食材，或只找到拼写相差一个字母的食材时，系统会在提示词后附上名称和候选食材，交由语言模型判断有无匹配项及具体匹配哪一项。",
+      "ingredientMatchPlaceholder": "输入将食材名称与食材库匹配的提示词…",
+      "imageGenerationBrief": "画面描述提示词",
+      "imageGenerationBriefDescription": "生成图片前，用于将菜谱转为简短的画面描述。菜谱会附在提示词后。",
+      "imageGenerationBriefPlaceholder": "输入撰写画面描述的提示词…",
+      "imageGenerationStyle": "图片风格提示词",
+      "imageGenerationStyleDescription": "为所有生成的图片设定统一风格。系统会在提示词后附上画面描述，一并发送给图片生成模型。",
+      "imageGenerationStylePlaceholder": "输入图片风格提示词…",
+      "ingredientIconStyle": "食材图标风格提示词",
+      "ingredientIconStyleDescription": "为所有生成的食材图标设定统一风格。绘制图标时，系统会在提示词后附上食材名称和所属类别，一并发送给图片生成模型。",
+      "ingredientIconStylePlaceholder": "输入食材图标风格提示词…",
+      "ingredientPlainName": "食材名称清理提示词",
+      "ingredientPlainNameDescription": "指定食材名称中应删除和保留的部分。清理时，系统会在提示词后附上食材名称及其其他写法，一并发送给语言模型。",
+      "ingredientPlainNamePlaceholder": "输入清理食材名称的提示词…",
+      "ingredientSpellingCheck": "食材译名核对提示词",
+      "ingredientSpellingCheckDescription": "整理整个食材库时，语言模型会逐项核对由用户添加、导入或合并产生的译名。系统会在提示词后附上食材、相关译名以及各译名在菜谱中的示例行，供模型判断译名指向该食材、其他食材还是非食材。",
+      "ingredientSpellingCheckPlaceholder": "输入核对食材译名的提示词…",
+      "ingredientNutrition": "食材营养数据提示词",
+      "ingredientNutritionDescription": "若食材缺少营养数据、密度或单件重量且允许 AI 补全，系统会在提示词后附上食材及所属类别，交由语言模型仅估算缺失项。",
+      "ingredientNutritionPlaceholder": "输入估算食材营养数据的提示词…"
+    },
+    "unsavedChanges": "有未保存的更改",
+    "jsonEditor": {
+      "placeholder": "输入 JSON 配置…",
+      "invalidJson": "JSON 格式无效"
+    },
+    "jobQueue": {
+      "title": "任务队列",
+      "description": "查看各队列中后台任务的状态、当前步骤、耗时和失败原因。",
+      "empty": "未找到任务",
+      "filters": {
+        "queue": "队列",
+        "allQueues": "所有队列"
+      },
+      "status": {
+        "waiting": "等待中",
+        "active": "执行中",
+        "delayed": "已延迟",
+        "completed": "已完成",
+        "failed": "失败",
+        "cancelled": "已取消",
+        "prioritized": "优先执行",
+        "unknown": "未知",
+        "hanging": "已卡住"
+      },
+      "stepStatus": {
+        "done": "完成",
+        "failed": "失败",
+        "running": "运行中",
+        "skipped": "已跳过",
+        "pending": "待处理"
+      },
+      "steps": {
+        "dedupe-check": "检查是否已存在",
+        "fetch-allergies": "获取过敏原信息",
+        "parsing": "解析菜谱",
+        "saving": "保存菜谱",
+        "post-processing": "后续处理",
+        "preparing-images": "准备图片",
+        "ai-extraction": "AI 提取",
+        "parsing-text": "解析粘贴的文本",
+        "creating-recipes": "创建菜谱",
+        "ai-request": "请求 AI 服务",
+        "syncing-event": "同步日历日程",
+        "deleting-event": "删除日历日程",
+        "running": "执行任务",
+        "searching": "搜索商店商品",
+        "reading-product": "读取商品页面",
+        "saving-link": "保存关联",
+        "asking-ai": "向 AI 查询食材信息",
+        "drawing-icon": "绘制食材图标",
+        "filling-gaps": "补全食材信息",
+        "naming": "清理食材名称"
+      },
+      "queues": {
+        "recipe-import": "导入菜谱",
+        "image-recipe-import": "从图片导入",
+        "paste-recipe-import": "粘贴导入",
+        "nutrition-estimation": "估算营养成分",
+        "auto-tagging": "自动添加标签",
+        "auto-categorization": "自动分类",
+        "allergy-detection": "识别过敏原",
+        "recipe-provenance": "推断菜品起源",
+        "ingredient-linking": "关联食材",
+        "caldav-sync": "CalDAV 同步",
+        "scheduled-tasks": "定时任务",
+        "image-generation": "图片生成",
+        "store-lookup": "查询商店",
+        "ingredient-review": "向 AI 查询食材信息",
+        "ingredient-icons": "绘制食材图标",
+        "ingredient-fill": "补全食材信息",
+        "enrich-all-recipes": "批量智能补全"
+      },
+      "summary": {
+        "failed": "{count} 项失败"
+      },
+      "table": {
+        "job": "任务",
+        "status": "状态",
+        "step": "步骤",
+        "duration": "耗时",
+        "created": "创建时间",
+        "runsAt": "于{time}运行"
+      },
+      "detail": {
+        "title": "任务详情",
+        "notFound": "找不到任务，可能已被清理。",
+        "cancelledNote": "管理员已取消此任务。",
+        "sections": {
+          "error": "错误",
+          "pipelineSteps": "处理步骤",
+          "input": "输入",
+          "logs": "日志",
+          "errors": "错误"
+        },
+        "fields": {
+          "queue": "队列",
+          "jobId": "任务 ID",
+          "description": "说明",
+          "recipe": "菜谱",
+          "created": "创建时间",
+          "started": "开始时间",
+          "finished": "结束时间",
+          "duration": "耗时",
+          "attempts": "尝试次数",
+          "models": "模型",
+          "tokens": "Token 数",
+          "runsAt": "运行时间",
+          "nextRun": "下次运行"
+        },
+        "modelTokens": "{tokens} 个 Token",
+        "attempt": "第 {number} 次尝试",
+        "stackTrace": "堆栈跟踪"
+      },
+      "actions": {
+        "retry": "重试",
+        "cancel": "停止",
+        "cancelling": "正在停止…",
+        "remove": "移除"
+      },
+      "removeModal": {
+        "message": "永久移除此任务？"
+      },
+      "retention": {
+        "title": "任务保留策略",
+        "keepCompleted": "保留已完成任务数",
+        "keepFailed": "保留失败任务数",
+        "maxAgeDays": "最长保留天数",
+        "description": "每个队列保留的已结束任务数。"
+      },
+      "pagination": "第 {current} 页，共 {total} 页"
+    },
+    "toasts": {
+      "localesSaved": "语言设置已保存",
+      "localesError": "保存语言设置失败",
+      "userDeleted": "已删除“{name}”",
+      "pageRenderersSaved": "已保存网页渲染器设置",
+      "pageRenderersError": "无法保存网页渲染器设置"
+    }
+  },
+  "archiveExport": {
+    "progress": "正在导出… {size}",
+    "errors": {
+      "failedTitle": "导出失败",
+      "failedDescription": "无法下载菜谱压缩包，请重试。",
+      "signedOut": "登录已过期，请重新登录后再导出。"
+    }
+  },
+  "mobile": {
+    "connections": "连接",
+    "app": "应用",
+    "server": "服务器",
+    "support": "帮助与支持",
+    "changeServer": {
+      "title": "更换服务器？",
+      "description": "你将退出当前服务器的登录。",
+      "action": "更换服务器"
+    },
+    "versionServer": "服务器 {server}",
+    "offlineReason": "离线 · 已暂停更改",
+    "avatarHint": "点按头像即可更换照片",
+    "changePhoto": "更换照片",
+    "accountGroup": "我的账号",
+    "phonesGroup": "手机端"
+  },
+  "content": {
+    "ariaLabel": "内容",
+    "listPicker": "列表",
+    "lists": {
+      "tags": "标签",
+      "cuisines": "菜系",
+      "categories": "分类",
+      "ingredients": "食材"
+    },
+    "search": {
+      "tags": "搜索标签",
+      "cuisines": "搜索菜系",
+      "categories": "搜索分类"
+    },
+    "show": "显示",
+    "all": "全部",
+    "unused": "未使用",
+    "recipes": "{count, plural, =0 {未使用} other {# 道菜谱}}",
+    "sections": {
+      "ownCuisines": "我的菜系",
+      "ownCategories": "我的分类",
+      "builtIn": "内置"
+    },
+    "help": {
+      "server": "这些内容由服务器管理员为所有家庭统一管理",
+      "serverAdmin": "此服务器上的所有家庭均可使用这些内容。你是管理员，可以管理这些内容。",
+      "builtIn": "所有服务器的内置分类都相同，无法修改"
+    },
+    "readOnly": "只读",
+    "empty": {
+      "tags": "还没有标签",
+      "cuisines": "还没有菜系",
+      "categories": "还没有分类"
+    },
+    "nothingUnused": "所有项目都已使用",
+    "noMatch": "没有匹配项",
+    "loadFailed": "无法加载此列表",
+    "listOffline": "请联网查看此列表",
+    "offline": "联网后即可修改此列表。",
+    "panel": {
+      "addTitle": {
+        "tag": "添加标签",
+        "cuisine": "添加菜系",
+        "category": "添加分类",
+        "ingredient": "添加食材"
+      },
+      "editTitle": {
+        "tag": "编辑标签",
+        "cuisine": "编辑菜系",
+        "category": "编辑分类"
+      },
+      "server": "服务器",
+      "name": "名称",
+      "usedBy": "使用情况",
+      "usedByOwn": "{count, plural, =0 {你的菜谱尚未使用} other {你的 # 道菜谱正在使用}}",
+      "already": {
+        "tag": "此标签已存在",
+        "cuisine": "此菜系已存在",
+        "category": "此分类已存在",
+        "ingredient": "此食材已存在"
+      },
+      "addTo": "添加到",
+      "toHousehold": "我的家庭",
+      "toServer": "此服务器上的所有家庭",
+      "serverReadOnly": "此菜系由服务器管理员为所有家庭统一管理。",
+      "serverEditable": "此服务器上的所有家庭均可使用此菜系。",
+      "merge": "“{target}”已存在。合并后，{count, plural, =0 {将移除“{name}”} other {使用“{name}”的 # 道菜谱将改用已有项}}。",
+      "mergeAction": "合并",
+      "tooLong": "名称最多 {max} 个字符。",
+      "failed": "无法保存，请重试。",
+      "stale": "未保存，其他设备已先修改此内容"
+    },
+    "delete": {
+      "title": "删除“{name}”？",
+      "body": "{count, plural, =0 {没有菜谱使用此项。} other {将从 # 道菜谱中移除此项，菜谱会保留。}}",
+      "bodyServer": "{count, plural, =0 {没有菜谱使用此项。} other {将从此服务器所有家庭的共 # 道菜谱中移除此项，菜谱会保留。}}",
+      "countFailed": "无法统计使用此项的菜谱数量，请重试。",
+      "failed": "无法删除，请重试。",
+      "action": {
+        "tag": "删除标签",
+        "cuisine": "删除菜系",
+        "category": "删除分类"
+      }
+    },
+    "countCell": "{count, plural, =0 {未使用} other {#}}",
+    "count": {
+      "tag": "{count, plural, other {# 个标签}}",
+      "ingredient": "{count, plural, other {# 种食材}}"
+    },
+    "countUnused": {
+      "tag": "{count, plural, other {# 个未使用的标签}}"
+    },
+    "menu": {
+      "rename": "重命名",
+      "showRecipes": "查看菜谱"
+    }
+  }
+}
