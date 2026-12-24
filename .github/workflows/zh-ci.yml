@@ -1,0 +1,32 @@
+name: Norish 中文本地化检查
+
+on:
+  push:
+    branches: [feature/zh-cn, home]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: zh-ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  i18n:
+    if: github.repository == 'undefined777/norish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: ./tooling/github/setup
+        with:
+          install-filter: '@norish/i18n...'
+      - run: pnpm --filter @norish/i18n test
+      - run: pnpm --filter @norish/i18n typecheck
+      - run: pnpm --filter @norish/i18n lint
+      - run: pnpm --filter @norish/i18n build
