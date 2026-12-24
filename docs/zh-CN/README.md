@@ -20,5 +20,5 @@
 - `main` 跟踪上游，`feature/zh-cn` 开发及检查，`home` 只接收验收后的提交。不要对上游创建 PR。仅在个人 Fork 使用中文工作流。同步 main 前先确认继承的发布、部署、缓存清理等工作流保持禁用。
 - 运行 `pnpm --filter @norish/i18n test` 核对所有语言键、中文实际加载、变量、ICU 和富文本。中文复数只保留有语义的精确分支及 other。
 - [中文检查](https://github.com/undefined777/norish/actions/workflows/zh-ci.yml)在开发和稳定分支推送、PR 及手动运行时执行。[镜像构建](https://github.com/undefined777/norish/actions/workflows/zh-build.yml)复用官方 Dockerfile，目标 linux/amd64，使用一次性测试数据。手动入口要求工作流已存在于 GitHub 默认分支。
-- 正式发布前确认 home 头提交已经验收。创建指向该提交的版本标签，例如 `v0.28.0-beta-zh.1`，或在 home 手动填写不带 v 的版本号。留空只测试。仅发布任务拥有 packages 写权限。保存运行摘要中的完整 digest，版本号和提交标签不得复用。
+- 正式发布前先验收应用改动。将 `.github/zh-release` 改为新版本号（如 `0.28.0-beta-zh.1`），推送到 home 时即触发发布。也可在未改该文件时给 home 头提交打版本标签（如 `v0.28.0-beta-zh.1`），或在 home 手动填写不带 v 的版本号。任选一种，手动留空只测试。仅发布任务拥有 packages 写权限。保存运行摘要中的完整 digest，版本号和提交标签不得复用。
 - [部署和回滚](DEPLOY.md)

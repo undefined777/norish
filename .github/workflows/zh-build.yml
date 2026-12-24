@@ -2,10 +2,9 @@ name: Norish 中文镜像
 
 on:
   push:
-    branches: [feature/zh-cn, home]
+    branches: [home]
     paths:
-      - ".github/workflows/zh-build.yml"
-      - "docker/zh-smoke.*"
+      - ".github/zh-release"
     tags: ["v*-zh.*"]
   workflow_dispatch:
     inputs:
@@ -43,6 +42,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
+          if [[ "$GITHUB_EVENT_NAME" == push && "$GITHUB_REF" == refs/heads/home ]]; then
+            VERSION=$(cat .github/zh-release)
+          fi
           if [[ "$GITHUB_REF_TYPE" == tag ]]; then VERSION="${GITHUB_REF_NAME#v}"; fi
           if [[ -n "$VERSION" ]]; then
             [[ "$GITHUB_REF_TYPE" == tag || "$GITHUB_REF" == refs/heads/home ]]
@@ -167,8 +169,8 @@ jobs:
           docker load -i norish.tar.gz
           for tag in "$VERSION" "$revision" latest; do
             docker tag norish-zh:tested "$image:$tag"
-            docker push "$image:$tag"
-            digest=$(docker buildx imagetools inspect "$image:$tag" --format '{{.Manifest.Digest}}')
+            docker push "$image:$tag" | tee push.log
+            digest=$(awk '/digest: sha256:/ { print $3 }' push.log | tail -1)
             [[ "$digest" =~ ^sha256:[0-9a-f]{64}$ ]]
             [[ "${expected:-$digest}" == "$digest" ]]
             expected="$digest"
