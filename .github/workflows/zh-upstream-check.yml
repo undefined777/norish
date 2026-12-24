@@ -1,0 +1,45 @@
+name: 上游发行版与译文差异
+on:
+  schedule:
+    - cron: '17 3 * * 1'
+  workflow_dispatch:
+  push:
+    branches: [feature/zh-cn]
+    paths: ['scripts/zh-upstream.mjs', '.github/workflows/zh-upstream-check.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  report:
+    if: github.repository == 'undefined777/norish'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Compare the latest official release without running its code
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=$(gh api repos/norish-recipes/norish/releases/latest --jq .tag_name)
+          git check-ref-format "refs/tags/$tag"
+          git fetch --no-tags https://github.com/norish-recipes/norish.git "refs/tags/$tag"
+          target=$(git rev-parse 'FETCH_HEAD^{commit}')
+          echo "## $tag" >> "$GITHUB_STEP_SUMMARY"
+          node scripts/zh-upstream.mjs "$target" | tee -a "$GITHUB_STEP_SUMMARY"
+          git merge-tree --write-tree --name-only HEAD "$target" > merge-report.txt || {
+            cat merge-report.txt
+            echo "::error::上游合并存在冲突，请查看 merge-report.txt"
+            exit 1
+          }
+      - if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: zh-upstream
+          path: |
+            zh-upstream.json
+            merge-report.txt
