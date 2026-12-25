@@ -10,6 +10,7 @@ import { searchWords } from "@norish/shared/lib/search-terms";
 
 import { recipeIngredients, recipes, recipeTags, steps as stepsTable, tags } from "../schema";
 import { lineNamesKindSql } from "./ingredient-kinds";
+import { HAN_BOUNDARY, recipeSearchText } from "./recipe-search-text";
 import { searchTsqueryTerms } from "./recipes";
 
 const qb = new QueryBuilder();
@@ -21,7 +22,8 @@ const matchTag = alias(tags, "match_tag");
 /** One fragment around the hit; ts_headline takes no empty markers, so these are stripped after. */
 const MATCH_SNIPPET_OPTIONS =
   "MaxFragments=1, MinWords=6, MaxWords=14, StartSel=\uE000, StopSel=\uE001";
-const plainSnippet = (snippet: string) => snippet.replace(/[\uE000\uE001]/g, "");
+const plainSnippet = (snippet: string) =>
+  snippet.replace(/[\uE000\uE001]/g, "").replaceAll(HAN_BOUNDARY, "");
 
 /** The recipe's first line (in the order the page reads them) that `condition` accepts, as written.
  * Correlated on the outer query's recipe; the line is `matchLine`. */
@@ -78,7 +80,7 @@ function addMatches<T extends { id: string }>(
 }
 
 /** The recipe's first step (in the order the page reads them) that `query` finds, with its number. */
-function stepMatch(query: SQL) {
+function stepMatch(query: SQL, text: ReturnType<typeof recipeSearchText>) {
   const numbered = qb
     .select({
       systemUsed: matchStep.systemUsed,
@@ -99,10 +101,10 @@ function stepMatch(query: SQL) {
   return qb
     .select({
       step: sql`json_build_object('number', ${numbered.n},
-        'snippet', ts_headline('simple', ${numbered.body}, ${query}, ${MATCH_SNIPPET_OPTIONS}))`,
+        'snippet', ts_headline('simple', ${text(numbered.body)}, ${query}, ${MATCH_SNIPPET_OPTIONS}))`,
     })
     .from(numbered)
-    .where(sql`to_tsvector('simple', ${numbered.body}) @@ ${query}`)
+    .where(sql`to_tsvector('simple', ${text(numbered.body)}) @@ ${query}`)
     .orderBy(
       sql`(${numbered.n} IS NULL)`,
       sql`(${numbered.systemUsed} <> ${recipes.systemUsed})`,
@@ -115,7 +117,8 @@ function stepMatch(query: SQL) {
 async function recipeMatchRows(
   ids: string[],
   searchFields: SearchField[],
-  query: SQL
+  query: SQL,
+  text: ReturnType<typeof recipeSearchText>
 ): Promise<MatchRow[]> {
   const inScope = (field: SearchField) => searchFields.includes(field);
 
@@ -123,7 +126,7 @@ async function recipeMatchRows(
     .select({
       id: recipes.id,
       titleHit: inScope("title")
-        ? sql<boolean>`to_tsvector('simple', coalesce(${recipes.name}, '')) @@ ${query}`
+        ? sql<boolean>`to_tsvector('simple', coalesce(${text(recipes.name)}, '')) @@ ${query}`
         : sql<boolean>`false`,
       tag: inScope("tags")
         ? sql<string | null>`${qb
@@ -133,7 +136,7 @@ async function recipeMatchRows(
             .where(
               and(
                 eq(matchTagLink.recipeId, recipes.id),
-                sql`to_tsvector('simple', ${matchTag.name}) @@ ${query}`
+                sql`to_tsvector('simple', ${text(matchTag.name)}) @@ ${query}`
               )
             )
             .orderBy(matchTagLink.order, matchTag.name)
@@ -141,18 +144,18 @@ async function recipeMatchRows(
         : sql<string | null>`NULL::text`,
       ingredient: inScope("ingredients")
         ? sql<IngredientMatch | null>`${ingredientLine(
-            sql`to_tsvector('simple', ${matchLine.name}) @@ ${query}`
+            sql`to_tsvector('simple', ${text(matchLine.name)}) @@ ${query}`
           )}`
         : sql<IngredientMatch | null>`NULL::json`,
       description: inScope("description")
         ? sql<
             string | null
-          >`CASE WHEN to_tsvector('simple', coalesce(${recipes.description}, '')) @@ ${query}
-            THEN ts_headline('simple', ${recipes.description}, ${query}, ${MATCH_SNIPPET_OPTIONS})
+          >`CASE WHEN to_tsvector('simple', coalesce(${text(recipes.description)}, '')) @@ ${query}
+            THEN ts_headline('simple', ${text(recipes.description)}, ${query}, ${MATCH_SNIPPET_OPTIONS})
           END`
         : sql<string | null>`NULL::text`,
       step: inScope("steps")
-        ? sql<MatchRow["step"]>`${stepMatch(query)}`
+        ? sql<MatchRow["step"]>`${stepMatch(query, text)}`
         : sql<MatchRow["step"]>`NULL::json`,
     })
     .from(recipes)
@@ -192,6 +195,7 @@ export async function recipeSearchMatches(
     .map((word) => `${word}:*`)
     .join(" | ");
   const queries = [sql`to_tsquery('simple', ${terms})`];
+  const text = recipeSearchText(search);
 
   if (words) queries.push(sql`to_tsquery('simple', ${words})`);
 
@@ -200,7 +204,7 @@ export async function recipeSearchMatches(
 
     if (pending.length === 0) break;
 
-    addMatches(matches, await recipeMatchRows(pending, searchFields, query), toLibraryMatch);
+    addMatches(matches, await recipeMatchRows(pending, searchFields, query, text), toLibraryMatch);
   }
 
   return matches;

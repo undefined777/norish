@@ -954,6 +954,27 @@ describe("the Library union", () => {
       expect(result.items.every((item) => item.kind === "recipe" && item.match)).toBe(true);
     });
 
+    it("finds Han terms inside continuous text and keeps the original snippet", async () => {
+      await deleteRecipeById(baseRecipeId);
+      const recipe = await createTestRecipe(ownerId, { name: "番茄炒鸡蛋" });
+      const step = "先将鸡蛋搅匀再下锅";
+
+      await createTestRecipeStep(recipe.id, "metric", { step, order: "0" });
+      await insertTestRecipeLine({ recipeId: recipe.id, name: "新鲜鸡蛋", order: "0" });
+      expect(await matchOf({ search: "鸡蛋", searchFields: ["title"] })).toEqual({
+        field: "title",
+      });
+      expect(await matchOf({ search: "鸡蛋", searchFields: ["ingredients"] })).toMatchObject({
+        field: "ingredients",
+        name: "新鲜鸡蛋",
+      });
+      expect(await matchOf({ search: "鸡蛋", searchFields: ["steps"] })).toMatchObject({
+        field: "steps",
+        snippet: step,
+      });
+      expect(await matchOf({ search: "鸡蛋", searchFields: ["description"] })).toBeUndefined();
+    });
+
     it("takes the snippet from the step that matched, not its neighbours", async () => {
       await deleteRecipeById(baseRecipeId);
 

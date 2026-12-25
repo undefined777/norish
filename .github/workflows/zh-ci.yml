@@ -25,8 +25,12 @@ jobs:
           persist-credentials: false
       - uses: ./tooling/github/setup
         with:
-          install-filter: '@norish/i18n...'
+          install-filter: '@norish/shared-server...'
       - run: pnpm --filter @norish/i18n test
       - run: pnpm --filter @norish/i18n typecheck
       - run: pnpm --filter @norish/i18n lint
       - run: pnpm --filter @norish/i18n build
+      - name: Chinese ingredient lines, units and cooking timers
+        run: pnpm --filter @norish/shared exec vitest run --config ./vitest.config.ts ingredient-line.test.ts timer-parser.test.ts unit-localization.test.ts
+      - name: Chinese search on disposable PostgreSQL
+        run: pnpm --filter @norish/db exec vitest run --config ./vitest.config.ts library.test.ts -t 'finds Han terms'

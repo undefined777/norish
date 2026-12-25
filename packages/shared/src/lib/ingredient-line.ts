@@ -513,6 +513,12 @@ function parseTexts(
 
   return withoutListMarkers(lines).flatMap((written) => {
     if (!written) return [];
+    // Old rows and headings must retain their original interpretation.
+    if (!older && !isHeadingText(written) && /\p{Script=Han}/u.test(written)) {
+      const chinese = readChineseMeasure(written, units, read);
+
+      if (chinese) return [{ ...chinese, text: written }];
+    }
     const sign = multiplier ? MULTIPLIER.exec(written) : null;
     const a = read(written);
 
@@ -724,6 +730,80 @@ const RANGE_WORD_SEP = `\\s+(?:${RANGE_WORDS.map(escapeRegExp).join("|")})\\s+`;
 /** One amount token: mixed number, fraction, decimal (dot or comma), integer or vulgar fraction. */
 const VULGAR_FRACTION = `[${VULGAR_FRACTIONS}]`;
 const AMOUNT = `(?:\\d+\\s+\\d+/\\d+|\\d+\\s*${VULGAR_FRACTION}|\\d+/\\d+|\\d+[.,]\\d+|\\.\\d+|\\d+|${VULGAR_FRACTION})`;
+
+const CHINESE_AMOUNT = `(${AMOUNT}(?:\\s*[${DASHES}至到～]\\s*${AMOUNT})?)`;
+const AMOUNT_FIRST = new RegExp(`^${CHINESE_AMOUNT}\\s*(.+)$`, "u");
+const FOOD_FIRST = new RegExp(`^(\\D+?)${CHINESE_AMOUNT}\\s*(\\p{Script=Han}+|[a-z]+)$`, "iu");
+const CHINESE_VAGUE = /^(淋少许|少许|少量|适量|一点点)(.+)$|^(.+?)(淋少许|少许|少量|适量|一点点)$/u;
+const chineseWords = new WeakMap<UnitsMap, string[]>();
+
+/** Longest spelling first, so 千克 and 毫升 stay intact. Latin symbols must end at a word boundary. */
+function leadingChineseUnit(text: string, units: UnitsMap): string | undefined {
+  const symbol = /^(?:kg|mg|ml|cm|g|l)(?![a-z])/i.exec(text);
+
+  if (symbol) return symbol[0];
+  let words = chineseWords.get(units);
+
+  if (!words) {
+    const forms = Object.entries(units).flatMap(([id, unit]) => unitSpellings(id, unit));
+
+    words = [...new Set(["市斤", "市两", "斤", "两", ...forms])]
+      .filter((word) => /^\p{Script=Han}+$/u.test(word))
+      .sort((a, b) => b.length - a.length);
+    chineseWords.set(units, words);
+  }
+
+  return words.find((word) => text.startsWith(word));
+}
+
+/** Read both 200克面粉 and 面粉200克 through the usual amount and range parser. */
+function readChineseMeasure(
+  text: string,
+  units: UnitsMap,
+  read: (line: string) => ParsedText[]
+): ParsedText | null {
+  const vague = CHINESE_VAGUE.exec(text);
+
+  if (vague) {
+    const unit = normalizeUnit(vague[1] ?? vague[4]!, units);
+    const name = (vague[2] ?? vague[3]!).trim();
+
+    return VAGUE_UNITS.has(unit) && /\p{L}/u.test(name)
+      ? { ...asWritten(name), amountMax: null, unitOfMeasure: unit }
+      : null;
+  }
+
+  const first = AMOUNT_FIRST.exec(text);
+  const last = first ? null : FOOD_FIRST.exec(text);
+  const amount = first?.[1] ?? last?.[2];
+  const word = first ? leadingChineseUnit(first[2]!, units) : last?.[3];
+
+  if (!amount || !word) return null;
+  const name = (first ? first[2]!.slice(word.length) : last![1]!).trim();
+
+  if (!/\p{L}/u.test(name) || /\d/.test(name)) return null;
+
+  // Only the explicit mainland measures have unambiguous gram equivalents here.
+  // Bare 斤 and 两 also occur in regions with different definitions.
+  const factor = word === "市斤" ? 500 : word === "市两" ? 50 : 1;
+  const unit = factor === 1 ? normalizeUnit(word, units) : "gram";
+
+  if (!Object.hasOwn(units, unit)) {
+    return word === "斤" || word === "两" ? { ...asWritten(text), amountMax: null } : null;
+  }
+  const range = amount.replace(/[至到～]/u, "-");
+  const [parsed, ...more] = read(`${range} ${unit} ${STAND_IN_FOOD}`);
+
+  if (more.length || parsed?.quantity == null || parsed.description !== STAND_IN_FOOD) return null;
+
+  return {
+    ...parsed,
+    quantity: parsed.quantity * factor,
+    amountMax: parsed.amountMax == null ? null : parsed.amountMax * factor,
+    unitOfMeasure: unit,
+    description: name,
+  };
+}
 
 /** Leading "A sep B" followed by optional whitespace and one of `opens`. */
 const rangeOpener = (opens: string) =>

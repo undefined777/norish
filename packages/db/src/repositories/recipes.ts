@@ -105,6 +105,7 @@ import { appliedOutcome, staleOutcome } from "./mutation-outcomes";
 import { pantryCoverageSql } from "./pantry-coverage";
 import { assertOwnRecipeMedia } from "./recipe-media-references";
 import { PRIMARY_IMAGE_SQL } from "./recipe-primary-image";
+import { recipeSearchText } from "./recipe-search-text";
 import {
   copyWithId,
   findSavedRecipe,
@@ -561,40 +562,46 @@ export function recipeSearchSql(
   if (!searchTerms) return null;
 
   const parts: ReturnType<typeof sql>[] = [];
+  const text = recipeSearchText(search);
+  const vector = (source: SQLWrapper) => sql`to_tsvector('simple', coalesce(${text(source)}, ''))`;
 
   for (const field of searchFields) {
     switch (field) {
       case "title":
-        parts.push(sql`setweight(to_tsvector('simple', coalesce(${recipes.name}, '')), 'A')`);
+        parts.push(sql`setweight(${vector(recipes.name)}, 'A')`);
         break;
       case "tags":
         parts.push(
-          sql`setweight(to_tsvector('simple', coalesce(${qb
-            .select({ text: sql`string_agg(${searchTag.name}, ' ')` })
-            .from(searchTagLink)
-            .innerJoin(searchTag, eq(searchTagLink.tagId, searchTag.id))
-            .where(eq(searchTagLink.recipeId, recipes.id))}, '')), 'B')`
+          sql`setweight(${vector(
+            qb
+              .select({ text: sql`string_agg(${searchTag.name}, ' ')` })
+              .from(searchTagLink)
+              .innerJoin(searchTag, eq(searchTagLink.tagId, searchTag.id))
+              .where(eq(searchTagLink.recipeId, recipes.id))
+          )}, 'B')`
         );
         break;
       case "ingredients":
         parts.push(
-          sql`setweight(to_tsvector('simple', coalesce(${qb
-            .select({ text: sql`string_agg(${searchLine.name}, ' ')` })
-            .from(searchLine)
-            .where(eq(searchLine.recipeId, recipes.id))}, '')), 'C')`
+          sql`setweight(${vector(
+            qb
+              .select({ text: sql`string_agg(${searchLine.name}, ' ')` })
+              .from(searchLine)
+              .where(eq(searchLine.recipeId, recipes.id))
+          )}, 'C')`
         );
         break;
       case "description":
-        parts.push(
-          sql`setweight(to_tsvector('simple', coalesce(${recipes.description}, '')), 'D')`
-        );
+        parts.push(sql`setweight(${vector(recipes.description)}, 'D')`);
         break;
       case "steps":
         parts.push(
-          sql`setweight(to_tsvector('simple', coalesce(${qb
-            .select({ text: sql`string_agg(${searchStep.step}, ' ')` })
-            .from(searchStep)
-            .where(eq(searchStep.recipeId, recipes.id))}, '')), 'D')`
+          sql`setweight(${vector(
+            qb
+              .select({ text: sql`string_agg(${searchStep.step}, ' ')` })
+              .from(searchStep)
+              .where(eq(searchStep.recipeId, recipes.id))
+          )}, 'D')`
         );
         break;
     }

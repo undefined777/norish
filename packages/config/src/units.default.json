@@ -1486,8 +1486,7 @@
       "p. l.",
       "大勺",
       "汤匙",
-      "大匙",
-      "勺"
+      "大匙"
     ]
   },
   "knife_tip": {
@@ -6852,7 +6851,7 @@
       },
       {
         "locale": "zh",
-        "name": "少许"
+        "name": "淋少许"
       }
     ],
     "plural": [
@@ -6930,7 +6929,7 @@
       },
       {
         "locale": "zh",
-        "name": "少许"
+        "name": "淋少许"
       }
     ],
     "alternates": [
@@ -6965,7 +6964,8 @@
       "ringlingar",
       "خيط",
       "خيوط",
-      "tenkým pramínkem"
+      "tenkým pramínkem",
+      "淋少许"
     ]
   },
   "scoop": {
@@ -7044,7 +7044,7 @@
       },
       {
         "locale": "zh",
-        "name": "大匙量"
+        "name": "勺"
       }
     ],
     "plural": [
@@ -7122,7 +7122,7 @@
       },
       {
         "locale": "zh",
-        "name": "大匙量"
+        "name": "勺"
       }
     ],
     "alternates": [
@@ -7160,7 +7160,7 @@
       "kopeček",
       "kopečky",
       "kopečků",
-      "大匙量"
+      "勺"
     ]
   },
   "stick": {
@@ -8981,7 +8981,7 @@
       },
       {
         "locale": "zh",
-        "name": "小方块"
+        "name": "小块"
       }
     ],
     "plural": [
@@ -9059,7 +9059,7 @@
       },
       {
         "locale": "zh",
-        "name": "小方块"
+        "name": "小块"
       }
     ],
     "alternates": [
@@ -9095,7 +9095,7 @@
       "مكعبات",
       "kostku",
       "kostek",
-      "小方块"
+      "小块"
     ]
   },
   "fillet": {
@@ -9174,7 +9174,7 @@
       },
       {
         "locale": "zh",
-        "name": "片"
+        "name": "大片"
       }
     ],
     "plural": [
@@ -9252,7 +9252,7 @@
       },
       {
         "locale": "zh",
-        "name": "片"
+        "name": "大片"
       }
     ],
     "alternates": [
@@ -9279,7 +9279,8 @@
       "filéer",
       "فيليه",
       "فيليهات",
-      "filetů"
+      "filetů",
+      "大片"
     ]
   },
   "heaping_tablespoon": {
@@ -10005,7 +10006,7 @@
       },
       {
         "locale": "zh",
-        "name": "大份"
+        "name": "稍多"
       }
     ],
     "plural": [
@@ -10083,7 +10084,7 @@
       },
       {
         "locale": "zh",
-        "name": "大份"
+        "name": "稍多"
       }
     ],
     "alternates": [
@@ -10118,7 +10119,7 @@
       "stor skvätt",
       "stora skvättar",
       "دفقة كبيرة",
-      "大份"
+      "稍多"
     ]
   },
   "dozen": {
@@ -10386,7 +10387,7 @@
       },
       {
         "locale": "zh",
-        "name": "少许"
+        "name": "一点点"
       }
     ],
     "plural": [
@@ -10464,7 +10465,7 @@
       },
       {
         "locale": "zh",
-        "name": "少许"
+        "name": "一点点"
       }
     ],
     "alternates": [
@@ -10497,7 +10498,8 @@
       "маленький ковток",
       "liten skvätt",
       "små skvättar",
-      "دفقة صغيرة"
+      "دفقة صغيرة",
+      "一点点"
     ]
   },
   "bulb": {
@@ -11329,7 +11331,7 @@
       },
       {
         "locale": "zh",
-        "name": "条"
+        "name": "板"
       }
     ],
     "plural": [
@@ -11407,7 +11409,7 @@
       },
       {
         "locale": "zh",
-        "name": "条"
+        "name": "板"
       }
     ],
     "alternates": [
@@ -11441,7 +11443,8 @@
       "لوح",
       "ألواح",
       "tabulku",
-      "tabulek"
+      "tabulek",
+      "板"
     ]
   },
   "bowl": {

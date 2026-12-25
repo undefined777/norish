@@ -19,6 +19,54 @@ import { GOLDEN_LINES } from "./golden-lines";
 
 const units = defaultUnits as UnitsMap;
 
+describe("Chinese ingredient measures", () => {
+  it.each([
+    ["200克面粉", 200, "gram", "面粉"],
+    ["面粉 1.5 千克", 1.5, "kilogram", "面粉"],
+    ["半脱脂牛奶250mL", 250, "milliliter", "半脱脂牛奶"],
+    ["500g五花肉", 500, "gram", "五花肉"],
+    ["克里姆奶酪300g", 300, "gram", "克里姆奶酪"],
+    ["1勺花生酱", 1, "scoop", "花生酱"],
+    ["2小勺 soy sauce", 2, "teaspoon", "soy sauce"],
+    ["鸡蛋2个", 2, "piece", "鸡蛋"],
+    ["蒜3瓣", 3, "clove", "蒜"],
+    ["1/2大勺生抽", 0.5, "tablespoon", "生抽"],
+    ["清水适量", null, "to_taste", "清水"],
+    ["少许盐", null, "splash", "盐"],
+    ["猪肉1.5市斤", 750, "gram", "猪肉"],
+    ["3市两牛肉", 150, "gram", "牛肉"],
+  ])("reads %s", (text, amount, unit, name) => {
+    expect(parseIngredientLine(text, units)).toEqual({ amount, amountMax: null, unit, name });
+    expect(parseGroceryLine(text, units)).toEqual({ amount, unit, name });
+  });
+
+  it("keeps both ends of a range and shops for the upper amount", () => {
+    expect(parseIngredientLine("姜2至3片", units)).toEqual({
+      amount: 2,
+      amountMax: 3,
+      unit: "slice",
+      name: "姜",
+    });
+    expect(parseGroceryLine("1～2市斤排骨", units)).toEqual({
+      amount: 1000,
+      unit: "gram",
+      name: "排骨",
+    });
+  });
+
+  it.each(["克里姆奶酪", "五花肉", "千层酥", "1斤猪肉", "牛奶2两", "# 鸡蛋2个"])(
+    "preserves %s without guessing a measure",
+    (name) => {
+      expect(parseIngredientLine(name, units)).toEqual({
+        amount: null,
+        amountMax: null,
+        unit: null,
+        name,
+      });
+    }
+  );
+});
+
 type StoredLine = Parameters<typeof fromOlderRelease>[0];
 
 /** The parser's own size units' spellings, which are never a unit. */
