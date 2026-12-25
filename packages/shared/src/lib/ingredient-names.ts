@@ -32,6 +32,7 @@ const LANGUAGES_BY_LOCALE: Record<string, readonly string[]> = {
   "de-formal": ["de"],
   "de-informal": ["de"],
   "pt-BR": ["pt"],
+  "zh-CN": ["zh-CN", "zh"],
   no: ["nb", "no", "nn"],
 };
 
@@ -57,6 +58,8 @@ export const CATALOGUE_LANGUAGES: readonly string[] = [
   "sv",
   "ar",
   "cs",
+  "zh-CN",
+  "zh",
 ];
 
 export function catalogueLanguagesFor(locale: string): readonly string[] {

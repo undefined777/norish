@@ -13,6 +13,7 @@ import { siteConfig } from "@norish/web/config/site";
 
 export const Navbar = () => {
   const t = useTranslations("navbar.nav");
+  const tActions = useTranslations("common.actions");
   const pathname = usePathname();
   const activeTab = navTabPosition(pathname);
   const { isVisible, onHoverStart, onHoverEnd } = useAutoHide({
@@ -38,7 +39,7 @@ export const Navbar = () => {
       >
         <nav
           className="bg-surface mx-auto flex h-16 w-full items-center justify-between gap-4 rounded-[40px] px-4 shadow-[0_8px_28px_-10px_rgba(0,0,0,0.3)] transition-all"
-          aria-label="Main navigation"
+          aria-label="Norish"
         >
           {/* Left */}
           <div className="flex min-w-0 items-center justify-start">
@@ -46,7 +47,7 @@ export const Navbar = () => {
               {/* On sign-in, globals.css moves the auth page's logo (`brand-logo`) onto this one. */}
               <NavTabLink
                 data-brand-logo
-                aria-label="Go to home"
+                aria-label={tActions("goHome")}
                 className="flex items-center"
                 href="/"
                 pathname={pathname}

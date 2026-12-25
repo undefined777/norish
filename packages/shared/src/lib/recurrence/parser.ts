@@ -119,7 +119,7 @@ function parseWithLocale(
   // Get all unique prefixes (e.g., for "sunday"/"sun": s, su, sun, sund, sunda, sunday)
   const allWeekdayPrefixes = new Set<string>();
 
-  const minPrefixLength = localeKey === "ko" ? 1 : 3;
+  const minPrefixLength = localeKey === "ko" || localeKey === "zh" ? 1 : 3;
 
   for (const word of Object.keys(config.weekdayWords)) {
     // Add all prefixes of this word (minimum 3 chars to avoid false positives)
@@ -145,13 +145,15 @@ function parseWithLocale(
 
   // Pattern: every [other] [number] [unit] [on weekday]
   // Examples: "every day", "every 2 weeks", "elke week op maandag", "every other day"
+  // Chinese weekday names follow the week directly, as in 每周一 and 每星期天.
+  const weekdayGap = localeKey === "zh" ? "(?:\\s+|(?<=周|星期))" : "\\s+";
   const pattern = new RegExp(
     `${TOKEN_BOUNDARY_PREFIX}(${everyPattern})` + // "every"
       `(?:\\s+(${otherPattern}))?` + // optional "other"
       `\\s*` +
       `(?:(\\d+|${numberWordsPattern})\\s*)?` + // optional number
       `(${unitPattern})` + // required unit
-      `(?:\\s+(?:(?:${onPattern})\\s*)?(${weekdayPattern}))?` + // optional "on weekday"
+      `(?:${weekdayGap}(?:(?:${onPattern})\\s*)?(${weekdayPattern}))?` + // optional "on weekday"
       `${TOKEN_BOUNDARY_SUFFIX}`,
     "i"
   );

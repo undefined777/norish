@@ -18,7 +18,8 @@ type DesktopDayCardProps = {
   isToday: boolean;
   items: CalendarEntry[];
   weekdayFormatter: Intl.DateTimeFormat;
-  monthFormatter: Intl.DateTimeFormat;
+  monthDayFormatter: Intl.DateTimeFormat;
+  todayFormatter: Intl.DateTimeFormat;
   onAddItem: (dateKey: string, slot: Slot) => void;
   /** False on another household's plan, which nothing is added to. */
   canAdd?: boolean;
@@ -34,7 +35,8 @@ export const DesktopDayCard = memo(function DesktopDayCard({
   isToday,
   items,
   weekdayFormatter,
-  monthFormatter,
+  monthDayFormatter,
+  todayFormatter,
   onAddItem,
   canAdd = true,
   onNoteClick,
@@ -62,14 +64,12 @@ export const DesktopDayCard = memo(function DesktopDayCard({
             {isToday ? (
               <>
                 <span className="text-accent text-lg font-bold">{tMobile("today")}</span>
-                <span className="text-muted text-sm">
-                  {weekdayFormatter.format(date)}, {monthFormatter.format(date)} {date.getDate()}
-                </span>
+                <span className="text-muted text-sm">{todayFormatter.format(date)}</span>
               </>
             ) : (
               <>
                 <span className="text-foreground text-base font-semibold">
-                  {monthFormatter.format(date)} {date.getDate()}
+                  {monthDayFormatter.format(date)}
                 </span>
                 <span className="text-muted text-sm">{weekdayFormatter.format(date)}</span>
               </>

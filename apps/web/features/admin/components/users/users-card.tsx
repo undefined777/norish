@@ -11,7 +11,7 @@ import {
   UserGroupIcon as UserGroupIconSolid,
 } from "@heroicons/react/16/solid";
 import { UsersIcon } from "@heroicons/react/24/outline";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import type { AdminUserRowDTO } from "@norish/shared/contracts";
 import { useUserMutations, useUsersListQuery } from "@norish/shared-react/admin";
@@ -23,6 +23,7 @@ import { UserRoleChips } from "./user-role-chips";
 
 export default function UsersCard() {
   const t = useTranslations("settings.admin.users");
+  const format = useFormatter();
   const { user: currentUser } = useReader();
   const { users, isLoading, error } = useUsersListQuery();
   const { setAdminStatus, changingRoleOf, deleteUser, isDeleting } = useUserMutations();
@@ -92,7 +93,7 @@ export default function UsersCard() {
             hideOnNarrow: true,
             label: t("table.joined"),
             className: "text-sm",
-            render: (row: AdminUserRowDTO) => new Date(row.createdAt).toLocaleDateString(),
+            render: (row: AdminUserRowDTO) => format.dateTime(new Date(row.createdAt)),
           },
           {
             key: "actions",

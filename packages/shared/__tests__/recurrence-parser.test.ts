@@ -4,6 +4,23 @@ import type { RecurrenceConfig } from "@norish/shared/contracts/recurrence";
 import defaultRecurrenceConfig from "@norish/config/recurrence-config.default.json";
 import { parseRecurrence } from "@norish/shared/lib/recurrence/parser";
 
+describe("Chinese shopping schedules", () => {
+  it.each([
+    ["每天", "day", 1, undefined],
+    ["每两天", "day", 2, undefined],
+    ["每隔一天", "day", 2, undefined],
+    ["每周一", "week", 1, 1],
+    ["每星期天", "week", 1, 0],
+    ["每2周", "week", 2, new Date().getDay()],
+    ["每个月", "month", 1, undefined],
+  ] as const)("parses %s and keeps the grocery name", (phrase, rule, interval, weekday) => {
+    const result = parseRecurrence(`牛奶 ${phrase}`, defaultRecurrenceConfig as RecurrenceConfig);
+
+    expect(result.cleanText).toBe("牛奶");
+    expect(result.recurrence).toEqual({ rule, interval, weekday });
+  });
+});
+
 describe("recurrence/parser Korean locale", () => {
   const config = defaultRecurrenceConfig as RecurrenceConfig;
 

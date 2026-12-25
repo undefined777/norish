@@ -188,7 +188,7 @@ export function TimerDock({
                 >
                   {/* Header */}
                   <button
-                    aria-label="Close timer summary"
+                    aria-label={t("actions.close")}
                     className="border-border flex w-full cursor-pointer items-center justify-between border-b p-4"
                     type="button"
                     onClick={() => setIsExpanded(false)}
@@ -288,6 +288,8 @@ function TimerRow({
   t: (key: string) => string;
   isLast: boolean;
 }) {
+  const tCook = useTranslations("recipes.cookMode");
+  const tCalendar = useTranslations("calendar.today");
   const router = useRouter();
   const pauseTimer = useTimerStore((state) => state.pauseTimer);
   const startTimer = useTimerStore((state) => state.startTimer);
@@ -305,7 +307,7 @@ function TimerRow({
     >
       {/* Timer Info - Clickable */}
       <button
-        aria-label={`Go to recipe for ${timer.label}`}
+        aria-label={`${tCalendar("openRecipe")} · ${timer.recipeName || timer.label}`}
         className="min-w-0 flex-1 cursor-pointer text-left transition-opacity hover:opacity-80"
         type="button"
         onClick={handleTimerClick}
@@ -330,7 +332,7 @@ function TimerRow({
         <div className="flex items-center gap-1">
           <Button
             isIconOnly
-            aria-label={`Decrease time by ${formatTimerMs(smartIncrement)}`}
+            aria-label={tCook("decreaseTimer", { time: formatTimerMs(smartIncrement) })}
             size="sm"
             onPress={() => adjustTimer(timer.id, -smartIncrement)}
             variant="tertiary"
@@ -340,7 +342,7 @@ function TimerRow({
 
           <Button
             isIconOnly
-            aria-label={`Increase time by ${formatTimerMs(smartIncrement)}`}
+            aria-label={tCook("increaseTimer", { time: formatTimerMs(smartIncrement) })}
             size="sm"
             onPress={() => adjustTimer(timer.id, smartIncrement)}
             variant="tertiary"
@@ -353,7 +355,6 @@ function TimerRow({
 
         {isCompleted ? (
           <Button
-            aria-label="Dismiss completed timer"
             size="sm"
             onPress={() => removeTimer(timer.id)}
             variant="danger-soft"
@@ -365,7 +366,9 @@ function TimerRow({
           <div className="flex items-center gap-1">
             <Button
               isIconOnly
-              aria-label={isRunning ? "Pause timer" : "Start timer"}
+              aria-label={tCook(isRunning ? "pauseTimer" : "resumeTimer", {
+                time: formatTimerMs(timer.remainingMs),
+              })}
               size="sm"
               onPress={() => (isRunning ? pauseTimer(timer.id) : startTimer(timer.id))}
               variant="tertiary"
@@ -375,7 +378,7 @@ function TimerRow({
 
             <Button
               isIconOnly
-              aria-label="Dismiss timer"
+              aria-label={tCook("dismissTimer")}
               size="sm"
               onPress={() => removeTimer(timer.id)}
               variant="danger-soft"

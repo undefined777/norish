@@ -162,7 +162,7 @@ export default function ImageLightbox({
               >
                 <XMarkIcon className="size-5" />
               </Button>
-              <Tooltip.Content placement="bottom">Close</Tooltip.Content>
+              <Tooltip.Content placement="bottom">{t("closeViewer")}</Tooltip.Content>
             </Tooltip>
           </header>
 

@@ -9,7 +9,7 @@ import { LinkField, shareLinkAddress, ShareLinkField } from "@/components/shared
 import { Section } from "@/components/shared/section";
 import { LinkIcon, PauseIcon, PlayIcon, TrashIcon } from "@heroicons/react/24/outline";
 import { Button, Card, Spinner } from "@heroui/react";
-import { useTranslations } from "next-intl";
+import { useFormatter, useTranslations } from "next-intl";
 
 import type { ShareLinkTargetDto } from "@norish/shared/contracts";
 import type { ExpiryPolicy } from "@norish/shared/lib/expiry-policies";
@@ -32,18 +32,15 @@ const PANEL_TITLES = {
   plannedRecipe: "plannedRecipeTitle",
 } as const;
 
-function formatDate(date: Date | null) {
-  if (!date) {
-    return null;
-  }
-
-  return new Date(date).toLocaleString();
-}
-
 /** Make and manage the Share Links of one target (a recipe, cookbook or planned recipe), the new
  * link among the rest. */
 export default function ShareLinkPanel({ target, name, open, onOpenChange }: Props) {
   const t = useTranslations("recipes.sharePanel");
+  const format = useFormatter();
+  const formatDate = (date: Date | null) =>
+    date
+      ? format.dateTime(new Date(date), { dateStyle: "medium", timeStyle: "medium" })
+      : t("never");
   const { shares, isLoading: isLoadingShares } = useShareLinksQuery(target);
   const {
     createShare,
@@ -120,18 +117,20 @@ export default function ShareLinkPanel({ target, name, open, onOpenChange }: Pro
                         <div className="text-muted mt-2 space-y-1 text-xs">
                           <p>
                             {t("createdAt", {
-                              value: formatDate(share.createdAt) ?? t("never"),
+                              value: formatDate(share.createdAt),
                             })}
                           </p>
                           <p>
                             {t("expiresAt", {
-                              value: formatDate(share.expiresAt) ?? t("never"),
+                              value: share.expiresAt
+                                ? formatDate(share.expiresAt)
+                                : t("neverExpires"),
                             })}
                           </p>
                           {share.lastAccessedAt && (
                             <p>
                               {t("lastAccessedAt", {
-                                value: formatDate(share.lastAccessedAt) ?? t("never"),
+                                value: formatDate(share.lastAccessedAt),
                               })}
                             </p>
                           )}

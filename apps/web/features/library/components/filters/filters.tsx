@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { FunnelIcon } from "@heroicons/react/16/solid";
 import { Button } from "@heroui/react";
+import { useTranslations } from "next-intl";
 
 import { useAppliedLibraryFilters } from "@norish/shared-react/recipes";
 import { hasAppliedRecipeFilters } from "@norish/shared/contracts/filter-contract";
@@ -10,6 +11,7 @@ import { hasAppliedRecipeFilters } from "@norish/shared/contracts/filter-contrac
 import FiltersPanel from "./filters-panel";
 
 export default function Filters() {
+  const t = useTranslations("common.filters");
   const hasActiveFilters = hasAppliedRecipeFilters(useAppliedLibraryFilters());
   const [isOpen, setIsOpen] = useState(false);
 
@@ -17,7 +19,7 @@ export default function Filters() {
     <>
       <Button
         isIconOnly
-        aria-label="Filters"
+        aria-label={t("title")}
         className="shadow-field bg-field hover:bg-field-hover dark:bg-default dark:hover:bg-surface-tertiary relative h-12 w-12 border border-transparent"
         onPress={() => setIsOpen(true)}
         variant="tertiary"

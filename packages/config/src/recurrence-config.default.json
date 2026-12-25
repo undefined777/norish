@@ -1083,6 +1083,35 @@
         }
       ]
     },
+    "zh": {
+      "everyWords": ["每隔", "每"],
+      "otherWords": [],
+      "onWords": ["在"],
+      "numberWords": {
+        "一": 1,
+        "二": 2,
+        "两": 2,
+        "三": 3,
+        "四": 4,
+        "五": 5,
+        "六": 6,
+        "七": 7,
+        "八": 8,
+        "九": 9,
+        "十": 10
+      },
+      "unitWords": {
+        "day": ["天", "日"],
+        "week": ["周", "星期", "个星期"],
+        "month": ["月", "个月"],
+        "year": ["年"]
+      },
+      "weekdayWords": { "日": 0, "天": 0, "一": 1, "二": 2, "三": 3, "四": 4, "五": 5, "六": 6 },
+      "intervalHints": [
+        { "phrases": ["隔天", "每隔一天"], "interval": 2, "rule": "day" },
+        { "phrases": ["隔周", "每隔一周"], "interval": 2, "rule": "week" }
+      ]
+    },
     "cs": {
       "everyWords": ["každá", "každé", "každou", "každých", "každý", "co"],
       "otherWords": ["druhý", "druhá", "druhé", "druhou"],

@@ -16,10 +16,6 @@ export function formatDuration(durationMs: number | null): string {
   return `${hours}h ${minutes}m`;
 }
 
-export function formatTimestamp(epochMs: number | null): string {
-  return epochMs ? new Date(epochMs).toLocaleString() : "-";
-}
-
 /**
  * Translates a step id's prefix before ":" and appends the suffix ("creating-recipes:2/5");
  * unknown ids render raw.

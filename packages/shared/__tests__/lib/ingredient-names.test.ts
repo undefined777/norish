@@ -7,6 +7,19 @@ import {
 } from "@norish/shared/lib/ingredient-names";
 
 describe("ingredientDisplayName", () => {
+  it("uses a Chinese catalogue name and prefers the exact regional spelling", () => {
+    const localeNames = chooseLocaleNames([
+      { text: "番茄", locale: "zh", seeded: true },
+      { text: "西红柿", locale: "zh-CN", seeded: false },
+    ]);
+
+    expect(localeNames).toEqual({ zh: "番茄", "zh-CN": "西红柿" });
+    expect(ingredientDisplayName({ name: "tomato", localeNames }, "zh-CN")).toBe("西红柿");
+    expect(ingredientDisplayName({ name: "tomato", localeNames: { zh: "番茄" } }, "zh-CN")).toBe(
+      "番茄"
+    );
+  });
+
   const onion = { name: "onion", localeNames: { nl: "ui", de: "Zwiebel", nb: "løk" } };
 
   it("shows the spelling in the viewer's language", () => {

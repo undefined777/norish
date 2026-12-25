@@ -38,6 +38,8 @@ function FilterSearchInput({
   onChange: (value: string) => void;
   compact?: boolean;
 }) {
+  const tActions = useTranslations("common.actions");
+
   return (
     <div className="relative">
       <MagnifyingGlassIcon className="text-muted pointer-events-none absolute top-1/2 left-3 z-10 h-4 w-4 -translate-y-1/2" />
@@ -55,7 +57,7 @@ function FilterSearchInput({
       />
       {value.length > 0 && (
         <button
-          aria-label="Clear"
+          aria-label={tActions("clear")}
           className="text-muted hover:bg-surface-secondary hover:text-foreground absolute top-1/2 right-1.5 z-10 flex h-7 w-7 -translate-y-1/2 items-center justify-center rounded-full transition-colors"
           type="button"
           onClick={() => onChange("")}

@@ -31,6 +31,7 @@ export function RecurrencePill({
   className = "",
 }: RecurrencePillProps) {
   const t = useTranslations("common.recurrence");
+  const tMobile = useTranslations("groceries.mobile");
 
   const formatterTranslations = recurrenceTranslationsFrom(t);
 
@@ -76,7 +77,7 @@ export function RecurrencePill({
       )}
       {showRemove && onRemove && (
         <span
-          aria-label="Remove recurrence"
+          aria-label={tMobile("removeRepeat")}
           className="hover:bg-surface-tertiary/50 ml-0.5 cursor-pointer rounded-full p-0.5 transition-colors"
           role="button"
           tabIndex={0}

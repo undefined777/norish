@@ -27,7 +27,7 @@ import type {
 } from "@norish/shared/contracts";
 import { useJobDetailQuery, useJobQueueMutations } from "@norish/shared-react/admin";
 
-import { formatDuration, formatStep, formatTimestamp } from "./job-format";
+import { formatDuration, formatStep } from "./job-format";
 import JobStatusChip from "./job-status-chip";
 
 type Translate = ReturnType<typeof useTranslations>;
@@ -224,6 +224,8 @@ function JobDetail({ picked, onClose }: { picked: JobRef; onClose: () => void })
   const t = useTranslations("settings.admin.jobQueue");
   const tActions = useTranslations("common.actions");
   const format = useFormatter();
+  const formatTimestamp = (epochMs: number | null) =>
+    epochMs === null ? "-" : format.dateTime(epochMs, { dateStyle: "medium", timeStyle: "medium" });
   const { job, isLoading, error } = useJobDetailQuery(picked);
   const tokensUsed = job ? totalTokens(job.models) : null;
   const [confirmAction, setConfirmAction] = useState<ConfirmAction>(null);

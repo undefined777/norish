@@ -99,8 +99,12 @@ export function DesktopTimeline({
     () => new Intl.DateTimeFormat(locale, { weekday: "long" }),
     [locale]
   );
-  const monthFormatter = useMemo(
-    () => new Intl.DateTimeFormat(locale, { month: "long" }),
+  const monthDayFormatter = useMemo(
+    () => new Intl.DateTimeFormat(locale, { month: "long", day: "numeric" }),
+    [locale]
+  );
+  const todayFormatter = useMemo(
+    () => new Intl.DateTimeFormat(locale, { weekday: "long", month: "long", day: "numeric" }),
     [locale]
   );
 
@@ -224,7 +228,8 @@ export function DesktopTimeline({
                           isDragOver={dragOverDateKey === key}
                           isToday={isToday}
                           items={items}
-                          monthFormatter={monthFormatter}
+                          monthDayFormatter={monthDayFormatter}
+                          todayFormatter={todayFormatter}
                           weekdayFormatter={weekdayFormatter}
                           canAdd={canAdd}
                           onAddItem={onAddItem}

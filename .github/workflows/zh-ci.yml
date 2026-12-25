@@ -30,7 +30,10 @@ jobs:
       - run: pnpm --filter @norish/i18n typecheck
       - run: pnpm --filter @norish/i18n lint
       - run: pnpm --filter @norish/i18n build
-      - name: Chinese ingredient lines, units and cooking timers
-        run: pnpm --filter @norish/shared exec vitest run --config ./vitest.config.ts ingredient-line.test.ts timer-parser.test.ts unit-localization.test.ts
+      - name: Chinese ingredient lines, units, shopping schedules and timers
+        run: >-
+          pnpm --filter @norish/shared exec vitest run --config ./vitest.config.ts
+          ingredient-line.test.ts ingredient-names.test.ts timer-parser.test.ts
+          unit-localization.test.ts recurrence-parser.test.ts
       - name: Chinese search on disposable PostgreSQL
         run: pnpm --filter @norish/db exec vitest run --config ./vitest.config.ts library.test.ts -t 'finds Han terms'
