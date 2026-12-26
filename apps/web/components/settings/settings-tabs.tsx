@@ -71,11 +71,11 @@ export function SettingsTabs({
                 <Tabs.Tab
                   key={tab}
                   aria-label={label}
-                  className="h-12"
+                  className="h-12 max-sm:[&:lang(zh)]:px-2"
                   href={settingsHref(tab)}
                   id={tab}
                 >
-                  <div className="flex items-center gap-2">
+                  <div className="flex items-center gap-2 max-sm:[&:lang(zh)]:gap-1 max-sm:[&:lang(zh)]:whitespace-nowrap">
                     <Icon className="h-5 w-5 shrink-0" />
                     <span className={isCurrent ? undefined : "hidden sm:inline"}>{label}</span>
                   </div>
